@@ -56,7 +56,7 @@ The phone and the PC must be on the same Wi-Fi. Each device has its own address;
    `New-NetFirewallRule -DisplayName "Alovia dev servers" -Direction Inbound -Protocol TCP -LocalPort 5173,5174,8000 -Action Allow -Profile Private`
    (remove later with `Remove-NetFirewallRule -DisplayName "Alovia dev servers"`).
 5. Start the servers so other devices can reach them, each in its own terminal (restart them after any `.env` change):
-   - backend, from `backend/` after `.venv\Scriptsctivate`: `uvicorn app.main:create_app --factory --reload --host 0.0.0.0`
+   - backend, from `backend/` after `.venv\Scripts\activate`: `uvicorn app.main:create_app --factory --reload --host 0.0.0.0`
    - patient app, from `frontend/`: `npm run dev -w patient-web -- --host`
    - doctor app, from `frontend/`: `npm run dev -w doctor-web -- --host`
 
