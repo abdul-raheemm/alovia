@@ -47,6 +47,24 @@ The script refuses to change an account that already has another role, and does 
 3. Sign in to the doctor app and accept the consent once. In normal use, doctors are invited from the Admin page instead (DEC-101).
 The script refuses to change an account that already has another role, and does nothing the second time.
 
+## 3c. Testing on a phone over Wi-Fi (development only, 2026-11-22)
+The phone and the PC must be on the same Wi-Fi. Each device has its own address; the phone always opens the **PC's** address.
+1. Find the PC's address: `ipconfig` → Wi-Fi adapter → **IPv4 Address** (example below: `192.168.0.107`).
+2. Point both frontends at the backend on the PC (a phone's "localhost" is the phone itself). In `frontend/apps/patient-web/.env` and `frontend/apps/doctor-web/.env`: `VITE_API_BASE_URL=http://192.168.0.107:8000/api/v1`.
+3. Let the backend accept the phone's requests. In `backend/.env`: `CORS_ORIGINS=http://localhost:5173,http://localhost:5174,http://192.168.0.107:5173,http://192.168.0.107:5174`.
+4. Windows: the Wi-Fi network must be **Private** (Settings → Network & internet → Wi-Fi → your network). Allow the three dev ports once, in an **administrator** PowerShell:
+   `New-NetFirewallRule -DisplayName "Alovia dev servers" -Direction Inbound -Protocol TCP -LocalPort 5173,5174,8000 -Action Allow -Profile Private`
+   (remove later with `Remove-NetFirewallRule -DisplayName "Alovia dev servers"`).
+5. Start the servers so other devices can reach them, each in its own terminal (restart them after any `.env` change):
+   - backend, from `backend/` after `.venv\Scriptsctivate`: `uvicorn app.main:create_app --factory --reload --host 0.0.0.0`
+   - patient app, from `frontend/`: `npm run dev -w patient-web -- --host`
+   - doctor app, from `frontend/`: `npm run dev -w doctor-web -- --host`
+
+   Use these exact frontend commands. `npm run dev:patient -- --host` does **not** work: npm keeps `--host` for itself, so Vite stays on this PC only.
+6. Each frontend prints `Network: http://192.168.0.107:5173/` (and `:5174`). Open those addresses on the phone.
+
+Troubleshooting: "took too long to respond" on the phone means the connection never reached the PC. Check that `Get-NetTCPConnection -State Listen | Where-Object LocalPort -in 5173,5174,8000` shows `0.0.0.0` (`::1` or `127.0.0.1` means this PC only), that the firewall rule exists, and that the PC's address has not changed (update the three `.env` lines if it has). "Install app" is not offered on the phone: browsers allow it only over HTTPS or on localhost. Stop these servers before running the E2E tests, or Playwright reuses them (ERR-062).
+
 ## 4. Rules
 - Never commit real secrets; `.env` is in `.gitignore` from the first commit.
 - Keep development, test and production values separate.
