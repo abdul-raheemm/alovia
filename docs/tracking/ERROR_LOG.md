@@ -3,6 +3,7 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- Text with Windows backslashes goes into files through the Edit or Write tool, never a shell or Python snippet: the shell tool collapses double backslashes, so a path like `.venv\Scripts\activate` can gain a control character (ERR-082).
 - When a text search finds a CSS block, anchor it (start of line): selectors can contain each other (ERR-080).
 - Adding or changing a rule-file message means regenerating its rule-review CSV in the same change (ERR-071).
 - Run checks only through `scripts/check_all.sh`; an ad-hoc loop with `set -e` in a brace group kept going after a failure here, and a narrow grep hid the warnings (ERR-067).
@@ -855,3 +856,13 @@ Fix: Playwright `timeout` 60 s and `expect.timeout` 10 s; no assertion changed.
 Verified by: full `check_all.sh` exit 0 (234 passed).
 Prevention: watch per-test durations when adding heavy checks.
 Category: test / environment
+
+### ERR-082 — 2026-11-22 — A Windows path in a doc was written with a control character
+Who: Claude Code
+Phase / task: Docs (ENVIRONMENT.md §3c, phone testing)
+What happened: the backend start step read ".venv\Scripts<BEL>ctivate" (an invisible bell character instead of "\a").
+Cause: the text was written by a Python snippet run through the shell tool, which collapses a double backslash to one; Python then read "\a" as the bell character. The same thing defeated sed and perl fixes, which also read "\a" in their replacement text.
+Fix: replaced the character with perl, building the backslash with chr(92); checked no control characters are left in the file.
+Verified by: `grep -c $'\x07' docs/ENVIRONMENT.md` = 0; the line reads `.venv\Scripts\activate`.
+Prevention: Lesson added.
+Category: tooling
