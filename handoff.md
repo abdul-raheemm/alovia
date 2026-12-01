@@ -7,7 +7,8 @@ Build Alovia, a pregnancy research prototype: patient app + doctor app + FastAPI
 
 ## Where things stand
 - `main` holds everything, pushed to GitHub: Phases 0-5 (release 0.5.0) and redesign steps 0-9 (DEC-105..118) (verified).
-- Git history was rewritten on 2026-12-01 so no commit has a `Co-Authored-By: Claude` line; all branches force-pushed (verified on push; see What changed).
+- Git history was rewritten on 2026-12-01: 0 `Co-Authored-By` lines on any branch, local or GitHub; all 26 branches have the same files as before; only author Abdul Raheem (verified). GitHub's contributor list could not be checked (`gh` is not signed in); GitHub rebuilds it within about a day (assumed).
+- Teammates' clones still hold the old commit hashes; they must re-clone or `git fetch` + `git reset --hard origin/main` before pushing (assumed: not done yet).
 - Main Supabase project has fresh seed data: Admin, Dr Mary, Test Patient 1-5 (weeks 10 / 22 / 33, patient 4 joined without data, patient 5 after birth); all 7 sign in (verified 2026-11-22).
 - Phone testing over Wi-Fi works (verified by the owner, 2026-11-22). One 401 on `/me` after a phone session expires is expected; the backend token check passed (verified).
 - Owner's manual testing with the seeded accounts: in progress (assumed).
@@ -25,7 +26,8 @@ Build Alovia, a pregnancy research prototype: patient app + doctor app + FastAPI
 - `CLAUDE.md`: reads `handoff.md` second; new §1a (session start/close); rule 13 (never add AI co-author or attribution).
 - `handoff.md`: new.
 - `docs/ENVIRONMENT.md` §3c and ERR-082 merged into `main` (from `docs/phone-testing`).
-- Git: every commit on every branch rewritten to drop `Co-Authored-By: Claude …` lines (file contents unchanged), then force-pushed. All commit hashes changed.
+- Git: every commit on every branch rewritten with `git filter-branch --msg-filter` to drop `Co-Authored-By: Claude …` lines (file contents unchanged), then `main` + 21 branches force-pushed with `--force-with-lease`. All commit hashes changed (`main` was `d6a389e` after the push). A bundle of the old history is outside the repo, in the agent's temp scratchpad (`alovia-before-rewrite.bundle`, never pushed; may be deleted).
+- Memory: `no-ai-coauthor` and `handoff-md-sessions` added.
 
 ## What failed and why
 - FAILED: do not retry. `npm run dev:patient -- --host`: npm keeps `--host`, Vite stays on `::1`. Use `npm run dev -w patient-web -- --host` (and `-w doctor-web`).
