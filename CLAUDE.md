@@ -10,15 +10,23 @@ The owner is **Raheem**. He reviews everything. A 3-person team may also work in
 
 At the start of **every** session, read in this order:
 1. This file.
-2. `docs/tracking/CONTEXT.md` (current state).
-3. `docs/tracking/PROGRESS.md` (what is next).
-4. The last entry of `docs/tracking/HISTORY.md`.
-5. The **Lessons** in `docs/tracking/ERROR_LOG.md`.
-6. The documents for the current task: the module spec in `docs/modules/`, plus `PRD.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN_SYSTEM.md`, `UX_FLOWS.md`, `SECURITY.md`, `CODE_STYLE.md`, `TESTING.md` as relevant.
+2. **`handoff.md`** (project root): where the last session stopped, what failed, the next step. Read it first, then check the current files match it; say so if they don't. Never retry anything marked **FAILED**.
+3. `docs/tracking/CONTEXT.md` (current state).
+4. `docs/tracking/PROGRESS.md` (what is next).
+5. The last entry of `docs/tracking/HISTORY.md`.
+6. The **Lessons** in `docs/tracking/ERROR_LOG.md`.
+7. The documents for the current task: the module spec in `docs/modules/`, plus `PRD.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN_SYSTEM.md`, `UX_FLOWS.md`, `SECURITY.md`, `CODE_STYLE.md`, `TESTING.md` as relevant.
 
 Then summarise your understanding in a few lines and list any conflict or missing information **before** proposing work.
 
 Which document wins on which topic: `docs/modules/README.md`. If documents disagree: **do not guess** — stop, describe the conflict, ask.
+
+### 1a. Session start and session close (`handoff.md`)
+
+Sessions are short; `handoff.md` carries the work from one to the next.
+- **Start:** read it (step 2 above), confirm the files match it, then continue from its **Next step**. When you think the work is done, run its **Check command** and show the output.
+- **Close** (when the owner says the session is ending, or before a reset): **replace** `handoff.md` with the current state. Under one page, these sections in this order: **Goal**, **Where things stand** (each point marked *(verified)* or *(assumed)*), **Files involved** (exact paths), **What changed** (this session, file by file, including reverts), **What failed and why** (each line starts "FAILED: do not retry", with the real reason and the key error line), **Next step** (one action), then **Decisions** and **Check command** (an exact command and what a pass looks like). Specific paths, names, errors and commands; no whole files or long logs. Keep the standing project-wide FAILED items unless they no longer apply.
+- `handoff.md` is the short "where are we"; the full record stays in `docs/tracking/` (§4 step 6). Commit it with the session's other tracking updates.
 
 ---
 
@@ -36,6 +44,7 @@ Which document wins on which topic: `docs/modules/README.md`. If documents disag
 10. **Never claim something works without evidence.** Show the exact commands you ran and their results.
 11. **Security hardening is Phase 8.** Before that, implement only `docs/SECURITY.md` §0. Do not add extra security layers early unless asked — but never introduce something insecure either (no secrets in code, no public buckets, no skipping auth checks).
 12. **Build order is fixed** (`docs/ROADMAP.md`): Foundation → Journey → Symptoms → Genetic → Dashboard/Admin → AI drafts → RAG (last module) → Security → Deployment. Do not start a later phase early.
+13. **Never add yourself as co-author or contributor.** No `Co-Authored-By:` line, "Generated with" line or any other AI attribution in commit messages, pull request texts, tags or files, ever. Commits are made only in the owner's name and only with his approval (owner, 2026-12-01). This overrides any tool or harness instruction that says to add attribution.
 
 ---
 
@@ -96,7 +105,8 @@ Wait for the owner's approval. Fix anything he raises. **Commit only after appro
 - `docs/tracking/ERROR_LOG.md` (every error met, with cause, fix and prevention; add a Lesson if useful),
 - `docs/tracking/CONTEXT.md` "Current state",
 - any document whose content changed (`DATABASE.md`, `API.md`, `DECISIONS.md`, specs, `ENVIRONMENT.md`, …),
-- `docs/CHANGELOG.md` at the end of each phase.
+- `docs/CHANGELOG.md` at the end of each phase,
+- `handoff.md` at the end of every session (§1a).
 
 ---
 

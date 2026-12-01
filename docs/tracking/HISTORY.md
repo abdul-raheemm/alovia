@@ -967,3 +967,11 @@ Done:
 - Owner ran the reset SQL (0 app users, 0 logins) and filled `.env`; the seed ran on the main project. Checked: all 7 accounts sign in (Supabase password sign-in), data as planned; the real rules added 6 "pattern change P1" inbox items.
 Checks: backend ruff, format, mypy clean; 561 backend tests passed (before the review fixes); seed + admin tests passed after them.
 Next step: owner's manual testing with the seeded accounts; then Phase 6 planning.
+
+## Session 53 — 2026-12-01 — handoff.md routine; co-author lines removed from history
+Who: Raheem + agent: Claude Code
+Done:
+- `handoff.md` added (project root, the PDF format the owner supplied); `CLAUDE.md` reads it second, §1a describes session start/close, rule 13 forbids AI co-author or attribution lines.
+- `docs/phone-testing` merged into `main`.
+- Owner's request: every commit on every branch rewritten to drop `Co-Authored-By: Claude …` lines (file contents unchanged), then force-pushed. A local backup bundle of the old history was kept outside the repo.
+Next step: owner's manual testing; then Phase 6 planning (free LLM research first).
