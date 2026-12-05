@@ -62,6 +62,8 @@ Implemented as CSS variables in `frontend/packages/ui/src/styles/tokens.css`, ma
 | `--color-text-muted` | `#4E566A` | `#A3AABB` |
 | `--color-border` | `#DDE1EA` | `#2E3445` |
 
+**Glass layer (doctor app only, DEC-119; `apps/doctor-web/src/index.css`).** Backdrop stops `--glass-bg-base` / `-a` / `-b` (light `#E6E3F5` / `#CDC2F5` / `#B7DFE4`, dark `#0E1018` / `#2C2462` / `#0E333C`) as radial gradients; surfaces `--glass-rail` (top bar, docks), `--glass-stage` (page holder) and `--glass-card` (panels, tiles, sign-in box), translucent white (light) or surface colour (dark), with a gloss sweep, a 1 px rim and `blur(22px) saturate(1.5)` on the rail and stage. Text keeps the tokens above; `glass.test.ts` checks text, muted, primary, urgent and caution reach 4.5:1 on every surface over every stop, in both themes. `prefers-reduced-transparency`, `prefers-contrast: more` and forced colours get solid `--color-surface`. Table cells break only between words (the table scrolls sideways).
+
 ### 3.3 Status colours (both apps)
 
 | Token | Light | Dark | Use |
@@ -179,8 +181,7 @@ Patient: surface, large radius, 20px padding, small shadow (light) / border (dar
 - **Patient, phone:** bottom nav bar with the items from `rules/journey/config.yaml` `nav_items` (DEC-040, DEC-112): Home, Calendar, Log (raised 56 px filled centre circle), Visits (opens Appointments), More. 64 px plus the safe-area inset, labels always shown at 14 px, the current tab on a `primary-soft` pill. Doctor notes is under More, with the "New doctor note" status card on Home (redesign step 4). Urgent button pinned top-right on every screen; notification bar at the top of Home, loaded together with the Home data behind one skeleton.
 - **Patient, laptop (1024 px and up):** side bar with the same items; Log is a primary button at the top.
 - **Doctor (FRONTEND_REDESIGN §8.1, §8.5, DEC-116):** side bar 240 px with a pill and a 2 px left marker on the active item, collapsible to 72 px on laptops; icons only on tablets (768-1023); on phones a menu button opens it as a left sheet. Top bar 56 px: patient search ("/" focuses it), theme switch (inside the user menu on phones), user menu. Content up to 1440 px. Patient list: table on tablets and laptops (48 px rows, sticky header, sortable, 25 per page, arrow keys + Enter), cards on phones; filters as removable chips, in a sheet on phones. Patient detail (§8.4, step 6b): header card with name, age, week, due date and source, unseen count and one badge per module; tab bar scrolls on phones with the open tab in view; every chart has a visible "View as table" switch (the table is always there for screen readers); on phones a form's main button sits in a sticky bottom bar (`StickyActions`).
-- **Patient, laptop:** left side bar with the same items.
-- **Doctor:** left side bar (Home, Patients, Genetic review, Rule review, Admin [admin only]); top bar with search and theme toggle; collapses to a menu on small screens.
+- **Doctor shell (DEC-119, replaces the side bar above):** pill top bar (logo, patient search with "/", light/dark toggle, bell with the unseen count opening Needs attention in a sheet, user menu with the Light/Dark/System switch and Sign out); a glass stage holds the page and the page scrolls; laptops and tablets have an icon dock on the stage's left edge (name in a tooltip, kept for screen readers) and a labelled dock on its bottom edge; a pill slides to the open page (transform only, off with reduced motion). Phones: only the bottom dock, fixed, short labels, 44 px targets.
 
 ## 12. States
 Loading, Empty, Error, Success, Disabled as defined in `docs/UX_FLOWS.md` §0.

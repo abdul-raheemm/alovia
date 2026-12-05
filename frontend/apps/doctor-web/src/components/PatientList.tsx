@@ -3,6 +3,7 @@ import {
   Button,
   Card,
   CheckboxField,
+  cn,
   ErrorState,
   Sheet,
   TableRowSkeleton,
@@ -162,8 +163,10 @@ const COLUMNS: { label: string; sort?: SortKey; className?: string }[] = [
 /** Patient list (Dashboard §6, FRONTEND_REDESIGN §8.3): the server's default order, sortable
  * columns, 25 per page, filters with removable chips, a search (also from the top bar's "?q=").
  * Phones get cards; arrow keys move between rows and Enter opens the patient.
- * `preview` = the first rows only, without filters (doctor home). */
-export function PatientList({ preview }: { preview?: number }) {
+ * `preview` = the first rows only, without filters (doctor home).
+ * `panel` = fill the parent's height on tablets and laptops: the filters sit in a glass panel and
+ * only the table scrolls (DEC-119). */
+export function PatientList({ preview, panel = false }: { preview?: number; panel?: boolean }) {
   const patients = usePatients()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -229,9 +232,9 @@ export function PatientList({ preview }: { preview?: number }) {
     )
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className={'flex flex-col gap-4'}>
       {!preview && (
-        <>
+        <div className={cn('flex flex-col gap-4', panel && 'glass-card rounded-[20px] p-4')}>
           <div className="flex flex-wrap items-end gap-3">
             <div className="min-w-0 flex-1 sm:max-w-sm">
               <TextField
@@ -285,7 +288,7 @@ export function PatientList({ preview }: { preview?: number }) {
           <p role="status" className="text-sm text-muted">
             {filtered.length} of {patients.data.length} patients
           </p>
-        </>
+        </div>
       )}
 
       {/* phones: cards (DESIGN_SYSTEM §15) */}
@@ -313,7 +316,11 @@ export function PatientList({ preview }: { preview?: number }) {
 
       {/* tablets and laptops: a dense table with a sticky header */}
       <div
-        className="hidden max-h-[70vh] overflow-auto rounded-lg border border-border md:block"
+        className={cn(
+          'hidden overflow-auto rounded-lg border border-border md:block',
+          'max-h-[70vh]',
+          panel && 'bg-(--glass-card)',
+        )}
         role="region"
         aria-label="Patient list"
         // WCAG 2.1.1: keyboard users must be able to scroll the table (axe scrollable-region-focusable)

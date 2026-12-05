@@ -975,3 +975,14 @@ Done:
 - `docs/phone-testing` merged into `main`.
 - Owner's request: every commit on every branch rewritten to drop `Co-Authored-By: Claude …` lines (file contents unchanged), then force-pushed. A local backup bundle of the old history was kept outside the repo.
 Next step: owner's manual testing; then Phase 6 planning (free LLM research first).
+
+## Session 54 — 2026-12-05 — Doctor app glass redesign (DEC-119)
+Who: Raheem + agent: Claude Code
+Done:
+- Owner's 21st.dev "glassy dashboard" reference brought into the doctor app (no separate component, no new dependency, CSS backdrop, CSS-only motion): pill top bar (search, light/dark toggle, bell opening Needs attention, user menu), glass stage, icon dock on the stage's left edge and labelled dock on its bottom edge with a sliding pill; phones keep only the bottom dock.
+- Owner review rounds: fit-to-screen version tried, then reverted at the owner's request (page scrolls again); Home split into panels with four summary tiles (Patients, Active pregnancies, Not linked yet, Genetic reviews waiting; existing data only); Needs attention shows 3 items with a glass "More (n)" button opening the full list; table cells break only between words (the genetic status split letter by letter before); glass centred doctor sign-in page.
+- New `apps/doctor-web/src/app/glass.test.ts`: text, muted, primary, urgent and caution reach 4.5:1 on every glass surface over every backdrop stop, both themes. Solid surfaces for reduced transparency, more contrast, forced colours.
+- Tests: doctor side-bar tests replaced by dock/bell tests (`doctor-shell.spec.ts`), forced-colours glass fallback test (`shell.spec.ts`), four-tile and More-button tests (`doctor-home.spec.ts`); 12 doctor snapshot baselines updated with the owner's approval.
+- Errors: paused Supabase projects (ERR-083), the owner's dev server reused twice (ERR-084), two E2E fixes (ERR-085).
+Checks: `bash scripts/check_all.sh` — backend 561 passed; frontend 93 unit; build; E2E 226 passed, 12 failed (the old doctor snapshots only); after updating them, `snapshots.spec.ts` 24 passed.
+Next step: owner's manual testing of the glass dashboard; then Phase 6 planning (free LLM options first).

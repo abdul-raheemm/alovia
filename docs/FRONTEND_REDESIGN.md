@@ -370,11 +370,17 @@ Appointments, More, genetic, results, notes, settings, legal, pregnancy end: kee
 
 ### 8.1 Desktop layout (1024 and above)
 
+> **Superseded by DEC-119 (2026-12-05):** the doctor app now uses the glass shell — pill top bar (search, light/dark toggle, bell, user menu), glass stage, icon dock on the stage's left edge and labelled dock on its bottom edge with a sliding pill. The list below is the original brief.
+
+
 - **Sidebar** 240 px, collapsible to 72 px: Home, Patients, Genetic review, Rule review, Admin (admin only). Active item has a soft pill and a 2 px left marker.
 - **Top bar** 56 px: global patient search (press `/` to focus), theme toggle, user menu.
 - **Content** max 1440 px, 12-column grid, 24 px gutters.
 
 ### 8.2 Dashboard home
+
+> **As built (DEC-116, DEC-119):** Unseen alerts card (count, Patients and Genetic review buttons); summary tiles Patients, Active pregnancies, Not linked yet, Genetic reviews waiting; Needs attention panel with the first 3 items and a glass "More (n)" button opening the full list; patient list preview. No today's appointments tile or recent activity (no data, DEC-116).
+
 
 Built so the doctor sees what needs attention first.
 1. **Needs attention** (inbox): unseen red-flag items at the top, with level icon plus text, patient name, week, time, and a "seen" action (DEC-009).
@@ -390,6 +396,9 @@ Dense table, rows 48 px, sticky header, sortable columns, paginated (default 25)
 Header card: name, age, week, due date and its source, risk badges. Tabs for the areas in the architecture: overview, trends, symptoms, predictions, records, genetic, notes, appointments. Charts with Recharts: direct labels, reference ranges with text, units inside the value, tabular numerals, a "View as table" switch for accessibility. Training-range warnings per DEC-009. AI drafts are labelled "AI draft, doctor approves".
 
 ### 8.5 Doctor on a phone (below 768)
+
+> **DEC-119:** on phones the menu sheet is replaced by the fixed bottom dock with short labels (Home, Patients, Genetic, Rule review, Admin); tablets show the icon dock. Cards, filter sheet and 44 px targets are unchanged.
+
 
 - Sidebar becomes a menu button that opens a left sheet.
 - **Tables become cards** (design system section 15): name, week, risk badge, last alert, chevron. Filters move into a sheet.

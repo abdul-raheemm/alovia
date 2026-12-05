@@ -23,13 +23,14 @@ import { authClient, queryClient } from './services'
 function PublicLayout() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6">
+      <div aria-hidden="true" className="glass-backdrop" />
       <header>
         <Link to="/" className="tap no-underline">
           <Logo />
         </Link>
       </header>
       {/* about 70 characters per line (impeccable detect: line-length) */}
-      <main id="main" className="max-w-[70ch] flex-1">
+      <main id="main" className="mx-auto flex w-full max-w-[70ch] flex-1 flex-col">
         <Outlet />
       </main>
       <footer className="border-t border-border pt-4 text-sm">
@@ -59,7 +60,8 @@ function SignInPage() {
   const navigate = useNavigate()
   if (!loading && session) return <Navigate to="/home" replace />
   return (
-    <section className="flex max-w-md flex-col gap-4">
+    // a glass box in the middle of the screen (DEC-119)
+    <section className="glass-card m-auto flex w-full max-w-md flex-col gap-4 rounded-[28px] p-6 sm:p-8">
       <h1>Doctor sign-in</h1>
       <p className="text-muted">Research prototype. Not for clinical use. Use test data only.</p>
       <SignInForm

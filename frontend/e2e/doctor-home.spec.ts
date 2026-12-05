@@ -96,15 +96,22 @@ test('doctor home: inbox, mark as seen, patient list in server order with filter
     })
   })
   await json(page, '**/api/v1/doctor/patients', PATIENTS)
+  await json(page, '**/api/v1/doctor/genetic/review-queue', [])
   await page.goto(`${DOCTOR}/home`)
 
   await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible()
   await expect(page.getByText('Symptom check-in: level L1')).toBeVisible()
   await expect(page.getByText('AI suggestion')).toBeVisible() // labelled (§7.2)
-  // summary tiles (FRONTEND_REDESIGN §8.2): patients and unseen alerts
+  // unseen alerts card and summary tiles (FRONTEND_REDESIGN §8.2, DEC-119: four tiles, owner 2026-12-05)
+  await expect(page.getByRole('region', { name: 'Unseen alerts' })).toContainText('2')
   const summary = page.locator('dl[aria-label="Summary"]')
-  await expect(summary.locator('dt')).toHaveText(['Patients', 'Unseen alerts'])
-  await expect(summary.locator('dd')).toHaveText(['2', '2'])
+  await expect(summary.locator('dt')).toHaveText([
+    'Patients',
+    'Active pregnancies',
+    'Not linked yet',
+    'Genetic reviews waiting',
+  ])
+  await expect(summary.locator('dd')).toHaveText(['2', '2', '1', '0'])
   // the patient list preview keeps the server's order and links to the full list
   const laptopOrTablet = (page.viewportSize()?.width ?? 0) >= 768
   const list = laptopOrTablet
@@ -137,6 +144,21 @@ test('doctor home: inbox, mark as seen, patient list in server order with filter
   await page.getByRole('button', { name: /Maternal: Low/ }).click()
   await expect(page.getByText('2 of 2 patients')).toBeVisible()
   await expectNoA11yViolations(page)
+})
+
+test('doctor home: the needs-attention panel shows 3 items; More opens the full list', async ({
+  page,
+}) => {
+  await signInAsDoctor(page)
+  const items = [1, 2, 3, 4].map((i) => inboxItem({ id: `b${i}` }))
+  await json(page, '**/api/v1/doctor/inbox', items)
+  await json(page, '**/api/v1/doctor/patients', PATIENTS)
+  await page.goto(`${DOCTOR}/home`)
+  const panel = page.getByRole('region', { name: 'Needs attention' })
+  await expect(panel.getByRole('listitem')).toHaveCount(3)
+  await panel.getByRole('button', { name: 'More (1)' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Needs attention' })
+  await expect(sheet.getByRole('listitem')).toHaveCount(4)
 })
 
 test('doctor: inbox item opens the related tab of the patient', async ({ page }) => {

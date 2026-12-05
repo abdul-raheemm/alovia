@@ -82,6 +82,7 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Step 9: final suite — read-only preview hides log/action links; ring tests (week 2, month boundaries, haptics); every-screen checks (360 px, 44 px targets); CLS on Log and Calendar; token contrast test; 5 more size/theme projects; 24 visual snapshots — Raheem + Claude Code — 2026-11-22
 - **Redesign complete (steps 0-9).** Next: owner review of the branch, then merge `redesign/frontend` into `main` (asks first), then Phase 6 planning.
 - [ ] Steps 3-9: Log, Home ring, Calendar, Doctor screens, motion pass, unslop/impeccable pass, Playwright + snapshots
+- [x] Doctor glass redesign (branch `redesign/doctor-glass`, DEC-119): glass top bar with light/dark toggle and bell, glass stage, left icon dock + bottom labelled dock with sliding pill (phones: bottom dock only), Home panels with four summary tiles and a 3-item Needs attention panel with a glass More button, word-safe table cells, glass centred doctor sign-in, glass contrast unit test, 12 doctor snapshot baselines updated — Raheem + Claude Code — 2026-12-05
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment

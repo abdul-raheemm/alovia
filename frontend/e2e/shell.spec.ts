@@ -99,20 +99,13 @@ test('while home loads: skeleton, no pulse with reduced motion, the bar still wo
   await expect(page.getByRole('heading', { level: 1, name: 'More' })).toBeVisible()
 })
 
-test('doctor side bar collapses to icons and expands again', async ({ page }) => {
+test('doctor glass falls back to solid surfaces for forced colours (DEC-119)', async ({ page }) => {
   test.skip(!isLaptop(page), 'laptop layout only')
   await signInAsDoctor(page)
   await page.goto(`${DOCTOR}/home`)
-  const nav = page.getByRole('navigation', { name: 'Main' })
-  const toggle = nav.getByRole('button', { name: 'Collapse menu' })
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  await toggle.click()
-  const expand = nav.getByRole('button', { name: 'Expand menu' })
-  await expect(expand).toHaveAttribute('aria-expanded', 'false')
-  // labels stay for screen readers; the links still work
-  await expect(nav.getByRole('link', { name: 'Patients' })).toBeVisible()
-  expect((await nav.boundingBox())?.width).toBeLessThan(100)
-  await expectNoA11yViolations(page)
-  await expand.click()
-  await expect(nav.getByRole('button', { name: 'Collapse menu' })).toBeVisible()
+  const stage = page.locator('main#main')
+  const filter = () => stage.evaluate((e) => getComputedStyle(e).backdropFilter)
+  expect(await filter()).toContain('blur')
+  await page.emulateMedia({ forcedColors: 'active' })
+  expect(await filter()).toBe('none')
 })

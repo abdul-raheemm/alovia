@@ -94,10 +94,23 @@ function Item({ item, week }: { item: InboxItem; week: string | null }) {
   )
 }
 
+// the home panel keeps a standard height; the rest open in the bell's sheet
+const PANEL_ITEMS = 3
+
 /** Needs-attention inbox (Dashboard §7, FRONTEND_REDESIGN §8.2): unseen items first (red-flag
  * items lead, in the server's order); AI suggestions come last and are labelled; seen items show
  * who saw them and when. The pregnancy week comes from the patient list already on screen. */
-export function Inbox() {
+export function Inbox({
+  headingId = 'inbox-heading',
+  panel = false,
+  onMore,
+}: {
+  headingId?: string
+  /** a glass panel on the doctor home (DEC-119) showing the first few items only */
+  panel?: boolean
+  /** panel only: opens the full list (the bell's sheet) */
+  onMore?: () => void
+}) {
   const [showSeen, setShowSeen] = useState(false)
   const inbox = useInbox(showSeen)
   const patients = usePatients()
@@ -106,9 +119,14 @@ export function Inbox() {
     return row && row.ga_weeks !== null ? gaLabel(row) : null
   }
   return (
-    <section aria-labelledby="inbox-heading" className="flex flex-col gap-3">
+    <section
+      aria-labelledby={headingId}
+      className={cn('flex flex-col gap-3', panel && 'glass-card rounded-[20px] p-4')}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="inbox-heading">Needs attention</h2>
+        <h2 id={headingId} className={cn(panel && 'text-lg')}>
+          Needs attention
+        </h2>
         <Button variant="ghost" onClick={() => setShowSeen((s) => !s)} aria-pressed={showSeen}>
           {showSeen ? 'Show unseen items' : 'Show seen items'}
         </Button>
@@ -124,9 +142,32 @@ export function Inbox() {
           onRetry={() => void inbox.refetch()}
         />
       ) : inbox.data.length === 0 ? (
-        <Card>
-          <p>{showSeen ? 'No seen items yet.' : 'Nothing needs attention right now.'}</p>
-        </Card>
+        panel ? (
+          <p className="text-muted">
+            {showSeen ? 'No seen items yet.' : 'Nothing needs attention right now.'}
+          </p>
+        ) : (
+          <Card>
+            <p>{showSeen ? 'No seen items yet.' : 'Nothing needs attention right now.'}</p>
+          </Card>
+        )
+      ) : panel ? (
+        <>
+          <ul className="divide-y divide-border">
+            {inbox.data.slice(0, PANEL_ITEMS).map((item) => (
+              <Item key={item.id} item={item} week={weekOf(item.patient_id)} />
+            ))}
+          </ul>
+          {onMore && inbox.data.length > PANEL_ITEMS && (
+            <button
+              type="button"
+              onClick={onMore}
+              className="glass-card glass-button tap self-start rounded-full px-5 py-2.5 font-semibold text-primary"
+            >
+              More ({inbox.data.length - PANEL_ITEMS})
+            </button>
+          )}
+        </>
       ) : (
         <Card className="py-2">
           <ul className="divide-y divide-border">

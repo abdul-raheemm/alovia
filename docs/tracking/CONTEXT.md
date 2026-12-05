@@ -1,6 +1,6 @@
 # CONTEXT — start here (for any new agent, chat or teammate)
 
-**Last updated:** 2026-11-21 by Claude Code (session 51, redesign complete) — update the "Current state" section at the end of every session.
+**Last updated:** 2026-12-05 by Claude Code (session 54, doctor glass redesign)
 
 ## What Alovia is
 A woman-centric pregnancy web app (patient app) with a doctor dashboard (doctor app) and one FastAPI backend. Capstone project of a 3-person team at MJCET (AI & DS), led by Raheem. Research prototype — synthetic/test data only, not for clinical use.
@@ -30,6 +30,9 @@ A woman-centric pregnancy web app (patient app) with a doctor dashboard (doctor 
 Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environment (DEC-030). Node.js LTS for the frontends.
 
 ## Current state
+
+### Doctor glass redesign — done (2026-12-05, DEC-119)
+- Doctor app restyled after the owner's 21st.dev glassy-dashboard reference (glass top bar, stage, two docks, Home panels with four tiles, glass sign-in), merged into `main`. Next: owner's manual testing, then Phase 6 planning.
 
 ### Frontend redesign — in progress (2026-11-21)
 - Branch `redesign/frontend` (from `main` at 0.5.0). Brief: `docs/FRONTEND_REDESIGN.md`; build order §14. **Redesign complete and merged into `main` (2026-11-22).** Fresh seed data in the main project (Admin, Dr Mary, Test Patient 1-5). Next: owner's manual testing, then Phase 6 planning. Bottom bar: Home, Calendar, Log, Visits, More (DEC-112).

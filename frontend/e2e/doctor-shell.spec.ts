@@ -31,42 +31,92 @@ async function setUp(page: Page, patients: unknown[] = MANY) {
 }
 const width = (page: Page) => page.viewportSize()?.width ?? 0
 
-test('laptop side bar: 240 px, active pill with a 2 px marker, collapses to 72 px', async ({
-  page,
-}) => {
+// DEC-119 glass shell: top pill, glass stage, icon dock on the stage's left edge, labelled dock on
+// its bottom edge, a pill that slides to the open page.
+test('laptop: both docks, the pill sits under the open page and follows it', async ({ page }) => {
   test.skip(width(page) < 1024, 'laptop layout only')
   await setUp(page)
   await page.goto(`${DOCTOR}/home`)
-  const nav = page.getByRole('navigation', { name: 'Main' })
-  expect(Math.round((await nav.boundingBox())?.width ?? 0)).toBe(240)
-  const active = nav.getByRole('link', { name: 'Home' })
-  await expect(active).toHaveAttribute('aria-current', 'page')
-  expect(await active.evaluate((e) => getComputedStyle(e, '::before').width)).toBe('2px')
-  await nav.getByRole('button', { name: 'Collapse menu' }).click()
-  expect(Math.round((await nav.boundingBox())?.width ?? 0)).toBe(72)
-  const header = await page.locator('header').boundingBox()
-  expect(Math.round(header?.height ?? 0)).toBe(56)
+  const side = page.getByRole('navigation', { name: 'Shortcuts' })
+  const main = page.getByRole('navigation', { name: 'Main' })
+  await expect(side).toBeVisible()
+  await expect(main.getByText('Genetic review')).toBeVisible() // labels shown on laptops
+  const home = main.getByRole('link', { name: 'Home' })
+  await expect(home).toHaveAttribute('aria-current', 'page')
+  const pill = main.locator('.dock-indicator')
+  await expect(pill).toHaveAttribute('data-ready', 'true')
+  const under = async (link: typeof home) => {
+    const [p, l] = [await pill.boundingBox(), await link.boundingBox()]
+    // the dock is centred with a half-pixel offset: compare within a pixel
+    return Math.abs((p?.x ?? -10) - (l?.x ?? 10)) < 1
+  }
+  await expect.poll(() => under(home)).toBe(true)
+  const patients = side.getByRole('link', { name: 'Patients' })
+  await patients.hover()
+  await expect(side.getByText('Patients', { exact: true }).last()).toBeVisible() // tooltip
+  await patients.click()
+  await expect(page).toHaveURL(`${DOCTOR}/patients`)
+  await expect(main.getByRole('link', { name: 'Patients' })).toHaveAttribute('aria-current', 'page')
+  await expect.poll(() => under(main.getByRole('link', { name: 'Patients' }))).toBe(true)
+  await expectNoA11yViolations(page)
 })
 
-test('tablet: the side bar shows icons only', async ({ page }) => {
+test('tablet: the left dock shows icons only, names kept for screen readers', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 900 })
   await setUp(page)
   await page.goto(`${DOCTOR}/home`)
-  const nav = page.getByRole('navigation', { name: 'Main' })
-  expect(Math.round((await nav.boundingBox())?.width ?? 0)).toBe(72)
-  await expect(nav.getByRole('link', { name: 'Patients' })).toBeVisible() // name kept for AT
+  const side = page.getByRole('navigation', { name: 'Shortcuts' })
+  expect(Math.round((await side.boundingBox())?.width ?? 0)).toBeLessThan(64)
+  await expect(side.getByRole('link', { name: 'Patients' })).toBeVisible()
 })
 
-test('phone: the menu button opens the side bar as a sheet; a link closes it', async ({ page }) => {
+test('phone: only the bottom dock, fixed on screen, with short labels', async ({ page }) => {
   test.skip(width(page) >= 768, 'phone layout only')
   await setUp(page)
   await page.goto(`${DOCTOR}/home`)
-  await page.getByRole('button', { name: 'Open menu' }).click()
-  const sheet = page.getByRole('dialog')
-  await expect(sheet.getByRole('link', { name: 'Rule review' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Shortcuts' })).toBeHidden()
+  const main = page.getByRole('navigation', { name: 'Main' })
+  const box = await main.boundingBox()
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(812)
+  const genetic = main.getByRole('link', { name: 'Genetic review' }) // short label "Genetic"
+  await expect(genetic).toContainText('Genetic')
+  expect((await genetic.boundingBox())?.height).toBeGreaterThanOrEqual(44)
   await expectNoA11yViolations(page)
-  await sheet.getByRole('link', { name: 'Patients' }).click()
+  await main.getByRole('link', { name: 'Patients' }).click()
   await expect(page).toHaveURL(`${DOCTOR}/patients`)
+})
+
+test('the bell names the unseen count and opens the inbox; a patient link closes it', async ({
+  page,
+}) => {
+  await setUp(page)
+  await page.route('**/api/v1/doctor/inbox*', (r) =>
+    r.fulfill({
+      json: {
+        data: [
+          {
+            id: 'bbbbbbbb-0000-0000-0000-000000000001',
+            patient_id: row(1).id,
+            patient_name: 'Test Patient 01',
+            type: 'symptom_l1',
+            ref_table: 'symptom_checkins',
+            ref_id: 'cccccccc-0000-0000-0000-000000000001',
+            created_at: '2026-11-19T05:00:00Z',
+            seen_by_name: null,
+            seen_at: null,
+          },
+        ],
+        error: null,
+      },
+    }),
+  )
+  await page.goto(`${DOCTOR}/patients`)
+  await page.getByRole('button', { name: 'Needs attention, 1 unseen' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Needs attention' })
+  await expect(sheet.getByText('Symptom check-in: level L1')).toBeVisible()
+  await expectNoA11yViolations(page)
+  await sheet.getByRole('link', { name: 'Test Patient 01' }).click()
+  await expect(page).toHaveURL(new RegExp(`/patients/${row(1).id}`))
   await expect(sheet).toBeHidden()
 })
 

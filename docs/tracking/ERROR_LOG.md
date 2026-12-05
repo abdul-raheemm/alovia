@@ -3,6 +3,8 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- Check ports 5173/5174 immediately before every E2E run, not once per session: the owner may start a dev server in between; while it runs, run copies of the specs against a private port (5184) instead (ERR-084).
+- Backend test errors like "tenant/user ... not found" mean a paused Supabase project, not a code bug: ask the owner to resume it (ERR-083).
 - Text with Windows backslashes goes into files through the Edit or Write tool, never a shell or Python snippet: the shell tool collapses double backslashes, so a path like `.venv\Scripts\activate` can gain a control character (ERR-082).
 - When a text search finds a CSS block, anchor it (start of line): selectors can contain each other (ERR-080).
 - Adding or changing a rule-file message means regenerating its rule-review CSV in the same change (ERR-071).
@@ -866,3 +868,33 @@ Fix: replaced the character with perl, building the backslash with chr(92); chec
 Verified by: `grep -c $'\x07' docs/ENVIRONMENT.md` = 0; the line reads `.venv\Scripts\activate`.
 Prevention: Lesson added.
 Category: tooling
+
+### ERR-083 — 2026-12-05 — Backend tests failed: both Supabase projects paused
+Who: Claude Code
+Phase / task: Doctor glass redesign (DEC-119), full check
+What happened: `check_all.sh` stopped at backend tests with 207 errors, "tenant/user postgres.<project-ref> not found".
+Cause: the main and alovia-test Supabase projects had been paused for inactivity, so the pooler did not know the project. No code fault.
+Fix: owner resumed the projects; health check showed `db: ok`.
+Verified by: the full `check_all.sh` run for the session commit.
+Prevention: Lesson added.
+Category: environment
+
+### ERR-084 — 2026-12-05 — E2E and screenshot runs reused the owner's dev server again
+Who: Claude Code
+Phase / task: Doctor glass redesign (DEC-119)
+What happened: twice Playwright reused the owner's doctor dev server on 5174 (bound 0.0.0.0, real .env): once for screenshots (only the sign-in page loaded) and once for the doctor E2E run (most tests failed or ran 8.5 minutes). API calls were mocked; unmocked ones would have reached the owner's backend with a fake sign-in.
+Cause: the owner started the server after my port check; ERR-062's check was done once, not right before each run.
+Fix: results discarded; screenshots and spec copies run on a private port (5184, `--strictPort`, `reuseExistingServer: false`); the official run waited until 5174 was free.
+Verified by: doctor specs passed on 5184 (59); full `check_all.sh` run with the ports free.
+Prevention: Lesson added (check right before every run).
+Category: environment / test
+
+### ERR-085 — 2026-12-05 — Two doctor E2E failures while building the glass shell
+Who: Claude Code
+Phase / task: Doctor glass redesign (DEC-119)
+What happened: (1) the dock-pill test failed: pill and link x differed by 0.5 px; (2) the patient-detail header-card test failed after the shell change.
+Cause: (1) the centred dock lands on a half pixel, the test compared exactly; (2) extra wrapper divs inside `main` changed which box came first.
+Fix: (1) compare within 1 px (checked separately that the pill really moves); (2) wrappers removed, `main` holds the page directly.
+Verified by: `doctor-shell.spec.ts` and `doctor-detail.spec.ts` pass.
+Prevention: none needed beyond the fix.
+Category: test
