@@ -31,6 +31,9 @@ Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environme
 
 ## Current state
 
+### Owner's manual testing — in progress (2026-12-06)
+- Ring marker touch fix done (ERR-086). Patient "My results" already works end to end but shows "pending approval" until the owner supplies the 6 doctor-approved `result_template_*` texts (Dashboard §10). Open: whole-ring drag (owner to plan later).
+
 ### Doctor glass redesign — done (2026-12-05, DEC-119)
 - Doctor app restyled after the owner's 21st.dev glassy-dashboard reference (glass top bar, stage, two docks, Home panels with four tiles, glass sign-in), merged into `main`. Next: owner's manual testing, then Phase 6 planning.
 

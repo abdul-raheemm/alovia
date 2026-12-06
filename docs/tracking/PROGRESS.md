@@ -83,6 +83,9 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - **Redesign complete (steps 0-9).** Next: owner review of the branch, then merge `redesign/frontend` into `main` (asks first), then Phase 6 planning.
 - [ ] Steps 3-9: Log, Home ring, Calendar, Doctor screens, motion pass, unslop/impeccable pass, Playwright + snapshots
 - [x] Doctor glass redesign (branch `redesign/doctor-glass`, DEC-119): glass top bar with light/dark toggle and bell, glass stage, left icon dock + bottom labelled dock with sliding pill (phones: bottom dock only), Home panels with four summary tiles and a 3-item Needs attention panel with a glass More button, word-safe table cells, glass centred doctor sign-in, glass contrast unit test, 12 doctor snapshot baselines updated — Raheem + Claude Code — 2026-12-05
+- [x] Ring marker touch fix on phones (ERR-086): the marker cancels `touchstart` so the page no longer scrolls during a drag; touch E2E test — Raheem + Claude Code — 2026-12-06
+- [ ] Patient results texts: the 6 `result_template_*` texts (Dashboard §10, `TODO(OPEN)`) — waiting for doctor-approved wording from the owner; then E2E test and share-flow demo
+- [ ] Decide later: should the whole ring (not only the marker) be draggable? (owner)
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment

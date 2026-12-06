@@ -986,3 +986,12 @@ Done:
 - Errors: paused Supabase projects (ERR-083), the owner's dev server reused twice (ERR-084), two E2E fixes (ERR-085).
 Checks: `bash scripts/check_all.sh` — backend 561 passed; frontend 93 unit; build; E2E 226 passed, 12 failed (the old doctor snapshots only); after updating them, `snapshots.spec.ts` 24 passed.
 Next step: owner's manual testing of the glass dashboard; then Phase 6 planning (free LLM options first).
+
+## Session 55 — 2026-12-06 — Ring marker touch fix; patient results texts requested
+Who: Raheem + agent: Claude Code
+Done:
+- Owner's phone testing: dragging the ring marker scrolled the page. Fixed in `PregnancyRing.tsx` with a non-passive `touchstart` listener on the marker (ERR-086); new touch test in `e2e/home-ring.spec.ts` (fails without the fix). Whether the whole ring should be draggable is left for a later plan (owner).
+- Owner asked for fetal/maternal results in the patient app: already built (Dashboard §10, Phase 5 task 3: doctor shares → `result_available` notification → More → My results). Owner chose to keep the spec; the 6 `result_template_*` texts in `rules/dashboard/messages.yaml` are still `TODO(OPEN)` and wait for doctor-approved wording from the owner.
+- Errors: ERR-086, ERR-087.
+Checks: `bash scripts/check_all.sh` — backend 561 passed; frontend 93 unit; build; E2E 240 passed, 42 skipped by design. `All checks passed.`
+Next step: owner supplies the 6 result template texts; then fill them in, add the E2E test and demo the share flow.

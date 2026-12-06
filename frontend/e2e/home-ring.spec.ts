@@ -114,6 +114,27 @@ test('dragging previews a week: headline, date and link change; image and data d
   await expect(page.getByText('Viewing week')).toHaveCount(0)
 })
 
+test.describe('touch', () => {
+  test.use({ hasTouch: true })
+
+  test('a touch on the marker does not scroll the page; a touch elsewhere still can', async ({
+    page,
+  }) => {
+    await openHome(page)
+    // phones ignore `touch-action` on SVG shapes, so the marker must cancel touchstart itself
+    const cancelled = (selector: string) =>
+      page.evaluate((sel) => {
+        const target = document.querySelector(sel)
+        if (!target) throw new Error(`${sel} not found`)
+        const e = new TouchEvent('touchstart', { bubbles: true, cancelable: true })
+        target.dispatchEvent(e)
+        return e.defaultPrevented
+      }, selector)
+    expect(await cancelled('[data-ring-marker] circle')).toBe(true)
+    expect(await cancelled('svg[role="img"] path')).toBe(false)
+  })
+})
+
 test('no due date: onboarding card, no ring; quick log stays', async ({ page }) => {
   await signInAsPatient(page)
   await page.route('**/api/v1/patient/journey/home', (r) =>

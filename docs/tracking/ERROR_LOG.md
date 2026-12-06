@@ -3,6 +3,7 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- `touch-action` on SVG child elements (`<g>`, `<circle>`) is ignored by phone browsers; a draggable SVG part needs a non-passive `touchstart` listener that calls `preventDefault()` (ERR-086).
 - Check ports 5173/5174 immediately before every E2E run, not once per session: the owner may start a dev server in between; while it runs, run copies of the specs against a private port (5184) instead (ERR-084).
 - Backend test errors like "tenant/user ... not found" mean a paused Supabase project, not a code bug: ask the owner to resume it (ERR-083).
 - Text with Windows backslashes goes into files through the Edit or Write tool, never a shell or Python snippet: the shell tool collapses double backslashes, so a path like `.venv\Scripts\activate` can gain a control character (ERR-082).
@@ -897,4 +898,24 @@ Cause: (1) the centred dock lands on a half pixel, the test compared exactly; (2
 Fix: (1) compare within 1 px (checked separately that the pill really moves); (2) wrappers removed, `main` holds the page directly.
 Verified by: `doctor-shell.spec.ts` and `doctor-detail.spec.ts` pass.
 Prevention: none needed beyond the fix.
+Category: test
+
+### ERR-086 — 2026-12-06 — Ring marker drag scrolled the page on phones
+Who: Raheem (found in manual testing) + Claude Code
+Phase / task: Owner's manual testing (patient Home ring, FRONTEND_REDESIGN §7.2)
+What happened: on a phone, dragging the "Wk" marker scrolled the whole page instead of moving the marker.
+Cause: `touch-none` sat on the SVG `<g>` of the marker; phone browsers ignore `touch-action` on SVG child elements, so they started a page pan and cancelled the pointer drag.
+Fix: `PregnancyRing.tsx` adds a non-passive `touchstart` listener on the marker that calls `preventDefault()` (React's touch listeners are passive); touches elsewhere still scroll.
+Verified by: new touch test in `e2e/home-ring.spec.ts` fails without the fix (`Expected: true, Received: false`) and passes with it; `bash scripts/check_all.sh` → `All checks passed.`
+Prevention: Lesson added; the touch test stays.
+Category: logic
+
+### ERR-087 — 2026-12-06 — Lint failed on a non-null assertion in the new touch test
+Who: Claude Code
+Phase / task: ERR-086 fix
+What happened: `check_all.sh` stopped at lint: `home-ring.spec.ts 127:24 error Forbidden non-null assertion @typescript-eslint/no-non-null-assertion`.
+Cause: `document.querySelector(sel)!` in the test.
+Fix: explicit check that throws when the element is missing.
+Verified by: second `check_all.sh` run → `All checks passed.`
+Prevention: none needed beyond the fix (the lint rule caught it).
 Category: test

@@ -26,6 +26,7 @@ export function PregnancyRing({
   month: number
 }) {
   const svg = useRef<SVGSVGElement>(null)
+  const marker = useRef<SVGGElement>(null)
   const [dragging, setDragging] = useState(false)
   const reduceMotion = useReducedMotion()
   // §5.4: when the marker moves without a drag ("Back to today") it glides on a short spring;
@@ -45,6 +46,15 @@ export function PregnancyRing({
     })
     return () => glide.stop()
   }, [previewDay, dragging, reduceMotion])
+  // Phone browsers ignore `touch-action` on SVG shapes, so a touch on the marker would scroll the
+  // page and cancel the drag. A non-passive touchstart (React's are passive) stops that scroll.
+  useEffect(() => {
+    const g = marker.current
+    if (!g) return
+    const stop = (e: TouchEvent) => e.preventDefault()
+    g.addEventListener('touchstart', stop, { passive: false })
+    return () => g.removeEventListener('touchstart', stop)
+  }, [])
   const t = (dragging || reduceMotion ? previewDay : shownDay) / 7
 
   function dayFor(e: PointerEvent) {
@@ -121,6 +131,7 @@ export function PregnancyRing({
           strokeWidth={2}
         />
         <g
+          ref={marker}
           data-ring-marker=""
           aria-hidden="true"
           onPointerDown={(e) => {
