@@ -13,6 +13,8 @@ import {
   ChipRowSkeleton,
   ErrorState,
   FieldError,
+  focusFirstError,
+  haptic,
   Sheet,
   TextAreaField,
   TextField,
@@ -32,7 +34,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 
 import { clearDraft, loadDraft, saveDraft } from '../app/logDraft'
@@ -155,6 +157,12 @@ function LogForm({ v, onClose }: { v: Vocabulary; onClose: () => void }) {
   const [order, setOrder] = useState<string[]>([])
   const [puqeOpen, setPuqeOpen] = useState(false)
   const [result, setResult] = useState<CheckinResult | null>(null)
+  const form = useRef<HTMLFormElement>(null)
+  // DEC-126: each blocked or refused save brings the first field with a problem into view
+  const [jump, setJump] = useState(0)
+  useEffect(() => {
+    if (jump) focusFirstError(form.current)
+  }, [jump])
 
   const chosen = Object.values(warning).some(Boolean) || Object.keys(drafts).length > 0
   useEffect(() => {
@@ -228,14 +236,19 @@ function LogForm({ v, onClose }: { v: Vocabulary; onClose: () => void }) {
     }
     setMissing(gaps)
     setOrder(ids)
-    if (Object.keys(gaps).length > 0) return
+    if (Object.keys(gaps).length > 0) {
+      setJump((j) => j + 1)
+      return
+    }
     submit.mutate(
       { source: 'form', entries },
       {
         onSuccess: (r) => {
           clearDraft(userId)
+          if (r.red_flag_level === 'L0') haptic() // DEC-126: with the saved mark
           setResult(r)
         },
+        onError: () => setJump((j) => j + 1),
       },
     )
   }
@@ -244,7 +257,7 @@ function LogForm({ v, onClose }: { v: Vocabulary; onClose: () => void }) {
   const puqeDraft = nausea ? drafts[nausea.id] : undefined
 
   return (
-    <form onSubmit={send} noValidate className="h-full">
+    <form ref={form} onSubmit={send} noValidate className="h-full">
       <SheetFrame
         onClose={onClose}
         week={v.pregnancy_week}

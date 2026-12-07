@@ -1,13 +1,14 @@
 import '@fontsource-variable/geist'
 import './index.css'
 
-import { watchSystemTheme } from '@alovia/ui'
+import { installRubberBand, watchSystemTheme } from '@alovia/ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { missingConfig } from './app/config'
 
 watchSystemTheme()
+installRubberBand() // DEC-127: resistance past scroll edges on touch phones
 const root = createRoot(document.getElementById('root') as HTMLElement)
 
 if (missingConfig.length > 0) {

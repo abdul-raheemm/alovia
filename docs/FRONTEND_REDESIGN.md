@@ -52,7 +52,7 @@ These come from the specs. A skill, a component library or a design preference m
 - Clinical text comes only from `msg_*` keys or knowledge-base content with a source. Do not write medical wording yourself. Use obvious placeholders and mark `[CONFIRM AT REVIEW]`.
 - Never write "your baby weighs", "normal", or "nothing to worry about". Baby content is always "a typical baby at this stage".
 - No heartbeat animation or anything that looks like live monitoring (Journey D4).
-- No motion at all on L1 screens. No celebratory wording after an L1 or L2 check-in.
+- No motion at all on L1 screens (a short vibration when "I understand" is tapped is allowed, DEC-126). No celebratory wording after an L1 or L2 check-in.
 - Baby content, the ring and the month image disappear when the pregnancy ends (Journey section 11.3). No Lottie after the end.
 - No ads, banners, modals-on-launch, padlocks or paywalls. Alovia locks no health content.
 - Educational content, the patient's own data and doctor-confirmed content must look different (Journey D15, `DESIGN_SYSTEM.md` section 10).
@@ -519,7 +519,7 @@ Use `/playwright-best-practices`. Minimal reporters in CLI runs. Projects: patie
 | Month image | For each month boundary week in 7.3, the correct file is shown (uses `month_map` config) |
 | Scrub does not change image | Drag the marker with pointer events to week 30 and to week 2; the image and "Month N · now" are unchanged; the preview chip appears; "Back to today" restores the headline |
 | Read-only preview | No log or action buttons appear while previewing |
-| Haptics | Stub `navigator.vibrate`; one call per day change; zero calls on an L1 screen and with reduced motion |
+| Haptics | Stub `navigator.vibrate`; one call per day change; on an L1 screen no call except one when "I understand" is tapped (DEC-126); none with reduced motion |
 | Reduced motion | No float or cross-fade; changes are instant |
 | Layout shift | CLS under 0.1 on Home, Log and Calendar |
 | Touch targets | Every interactive element is at least 44 by 44 px |

@@ -1,4 +1,6 @@
 export { cn } from './cn'
+export { focusFirstError, haptic, pulse } from './feedback'
+export { installRubberBand, rubber } from './rubberBand'
 export { Button, type ButtonProps } from './components/Button'
 export { Card } from './components/Card'
 export { CheckboxField, FieldError, TextAreaField, TextField } from './components/Field'

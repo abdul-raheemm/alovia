@@ -1,6 +1,15 @@
 import { ApiError, userMessage, type CheckinInput } from '@alovia/shared'
-import { Button, Card, CheckboxField, ErrorState, FieldError } from '@alovia/ui'
-import { useState, type FormEvent } from 'react'
+import {
+  Button,
+  Card,
+  CheckboxField,
+  ErrorState,
+  FieldError,
+  focusFirstError,
+  haptic,
+  pulse,
+} from '@alovia/ui'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 
 import { cannotReach, offlineWarnings, type Level } from '../app/symptoms'
@@ -23,6 +32,12 @@ export function UrgentPage() {
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [labourDuration, setLabourDuration] = useState<string>()
   const [problem, setProblem] = useState<string | null>(null)
+  const form = useRef<HTMLFormElement>(null)
+  // DEC-126: each failed Submit brings the first problem into view and focuses it
+  const [jump, setJump] = useState(0)
+  useEffect(() => {
+    if (jump) focusFirstError(form.current)
+  }, [jump])
   const [result, setResult] = useState<{
     level: Level
     keys: readonly string[]
@@ -49,12 +64,24 @@ export function UrgentPage() {
     : offlineWarnings(week).map((w) => ({ id: w.id, label: w.label, labour: w.labourDuration }))
   const fields = submit.error instanceof ApiError ? (submit.error.fields ?? {}) : {}
 
-  function send(e: FormEvent) {
+  function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const chosen = signs.filter((s) => checked[s.id])
-    if (chosen.length === 0) return setProblem('Choose at least one warning sign.')
-    if (chosen.some((s) => s.labour) && !labourDuration) return setProblem('labour')
+    const gap =
+      chosen.length === 0
+        ? 'Choose at least one warning sign.'
+        : chosen.some((s) => s.labour) && !labourDuration
+          ? 'labour'
+          : null
+    if (gap) {
+      setProblem(gap)
+      setJump((j) => j + 1)
+      return
+    }
     setProblem(null)
+    // DEC-126: the confirm answers at once with a pulse and a vibration, before the advice loads
+    haptic()
+    pulse(e.currentTarget.querySelector('button[type="submit"]'))
     const body = {
       source: 'urgent_button',
       entries: chosen.map((s) => ({
@@ -66,7 +93,7 @@ export function UrgentPage() {
       onSuccess: (r) =>
         setResult({ level: r.red_flag_level, keys: r.message_keys, offline: false }),
       onError: (error) => {
-        if (!cannotReach(error)) return
+        if (!cannotReach(error)) return setJump((j) => j + 1)
         queueCheckin(body) // §1.3: when in doubt, the stronger advice wins
         setResult({ level: 'L1', keys: ['msg_level1_go_now'], offline: true })
       },
@@ -74,7 +101,7 @@ export function UrgentPage() {
   }
 
   return (
-    <form onSubmit={send} noValidate className="flex flex-col gap-4">
+    <form ref={form} onSubmit={send} noValidate className="flex flex-col gap-4">
       <h1 className="font-sans">{TITLE}</h1>
       <NotMonitoredNotice />
       {submit.isError && !cannotReach(submit.error) && Object.keys(fields).length === 0 && (
@@ -89,7 +116,15 @@ export function UrgentPage() {
               <CheckboxField
                 label={s.label}
                 checked={!!checked[s.id]}
-                onChange={(e) => setChecked((c) => ({ ...c, [s.id]: e.target.checked }))}
+                onChange={(e) => {
+                  const on = e.target.checked
+                  setChecked((c) => ({ ...c, [s.id]: on }))
+                  // DEC-126: ticking a sign answers with a small pulse of its row and a vibration
+                  if (on) {
+                    haptic()
+                    pulse(e.target.parentElement) // the row: box and label
+                  }
+                }}
               />
               {s.labour && checked[s.id] && (
                 <div className="ml-8">

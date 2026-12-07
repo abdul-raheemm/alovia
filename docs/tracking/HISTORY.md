@@ -1028,3 +1028,14 @@ Checks: `npm test` 97 passed; eslint, tsc, prettier clean; patient-web build ok;
 - Tests: `notifications.spec.ts` now drives the bell (badge count, tap opens target and marks read, dismiss, mark all read, empty state); `motion.spec.ts` sheet checks now target the open sheet (`dialog[data-sheet][open]`), since the closed bell sheet is first in the page (ERR-090).
 - Errors: ERR-089, ERR-090.
 Next step: owner checks the bell and cards on a real phone.
+
+## Session 58 — 2026-12-07 — Success pulse, jump to the missing field, rubber band (DEC-126, DEC-127)
+Who: Raheem + agent: Claude Code
+Done:
+- Owner asked for three interaction laws in both apps: pause to confirm success, rubber band past the edge, Doherty threshold (400 ms). Plan approved "as recommended" (vibration only on the L1 "I understand"; Android stretch and pull-to-refresh off).
+- `packages/ui/src/feedback.ts` (`haptic`, `pulse`, `focusFirstError`), `.pulse` and `.saved-mark` in `base.css`, `data-field-error` on `FieldError`. L0 saved mark and vibration (vibration in the save handler: an effect ran twice under StrictMode), urgent row/Submit pulses, vibration on Done; Log and Urgent jump to the first error after a blocked or refused save.
+- `packages/ui/src/rubberBand.ts` installed in both `main.tsx` (first version reset at the edge every move, fixed: "just reached the edge" is not "pulled back").
+- 400 ms audit (temporary spec, API held 1 s, dev server): all actions 62-325 ms except Visits 423 ms, Home 418 ms and bell dismiss 2,488 ms; code reading: doctor Admin link buttons show no busy state.
+- Docs: DEC-126, DEC-127, DESIGN_SYSTEM §14, FRONTEND_REDESIGN (L1 rule, haptics test row).
+Checks: `npm test` 102 passed; eslint, tsc (both apps + e2e), prettier on source clean; both builds ok; full E2E all projects 255 passed, 43 skipped, 0 failed.
+Next step: 400 ms fixes (DEC-128).

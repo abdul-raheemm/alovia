@@ -152,6 +152,22 @@ Alternatives: inline icon rows; Citation's hover popover and favicon service (le
 Reason: owner's choice on 2026-12-07.
 Consequences: the Calendar suggested-appointment source and symptom-advice sources still use text links (owner to decide).
 
+## DEC-126 — Success pulse, haptics and jump to the missing field
+Date: 2026-12-07   Status: Accepted
+Context: the owner found that a saved symptom gave no felt response, and that a blocked save (severity or duration missing) did not show where the problem was.
+Decision: a check-in saved with no warning signs (L0) shows a check mark that pops in with a ring that grows and fades, and one short vibration. On the urgent page, ticking a sign pulses its row and Submit pulses the button, each with a vibration. "Done"/"I understand" on the advice screen vibrates only (no visual motion: no motion on L1 screens) and moves on at once. L1/L2 results get no saved mark. A blocked or refused save on Log or Urgent scrolls the first field error to the middle of the screen and focuses its control. Nothing moves or vibrates with reduced motion.
+Alternatives: a visual pulse on the L1 "I understand" (would break "no motion on L1 screens"); a pulse after L1/L2 saves (celebration after red flags).
+Reason: owner request, applied within the safety rules; owner approved "as recommended" (2026-12-07).
+Consequences: FRONTEND_REDESIGN haptics test rule now allows one vibration on "I understand".
+
+## DEC-127 — Rubber band at scroll edges (both apps)
+Date: 2026-12-07   Status: Accepted
+Context: the owner felt a hard stop at the end of pages on his Android phone.
+Decision: one shared helper (`packages/ui/src/rubberBand.ts`, installed in both apps' `main.tsx`) moves the page's `<main>`, or the scroll area under the finger (sheets, Log, sideways strips, tables), with the iOS resistance curve when pulled past an edge, and springs it back on release. Touch screens only (`pointer: coarse`); off on iPhone/iPad (native bounce) and with reduced motion; leaves alone touches a control handles itself (ring marker) and never moves the page behind an open sheet. Where it runs, `overscroll-behavior: none` turns off the browser's stretch and pull-to-refresh.
+Alternatives: keep pull-to-refresh and bounce only inside sheets and strips.
+Reason: owner approved "as recommended" (2026-12-07): installed apps do not reload by pulling, and one consistent bounce everywhere.
+Consequences: no pull-to-refresh on Android; must be checked on a real phone.
+
 ## Template for new entries
 
 ```

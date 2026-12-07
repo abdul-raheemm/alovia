@@ -3,7 +3,7 @@ import '@fontsource-variable/figtree'
 import '@fontsource-variable/fraunces/opsz.css'
 import './index.css'
 
-import { watchSystemTheme } from '@alovia/ui'
+import { installRubberBand, watchSystemTheme } from '@alovia/ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -26,6 +26,7 @@ new MutationObserver(syncThemeColor).observe(document.documentElement, {
   attributes: true,
   attributeFilter: ['data-theme'],
 })
+installRubberBand() // DEC-127: resistance past scroll edges on touch phones
 const root = createRoot(document.getElementById('root') as HTMLElement)
 
 if (missingConfig.length > 0) {

@@ -1,5 +1,5 @@
-import { Button, Card, cn } from '@alovia/ui'
-import { Phone } from 'lucide-react'
+import { Button, Card, cn, haptic } from '@alovia/ui'
+import { Check, Phone } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 
 import { messageText } from '../../app/journey'
@@ -105,6 +105,16 @@ export function AdviceScreen({
           level === 'L2' && 'border-2 border-caution bg-caution/10',
         )}
       >
+        {/* DEC-126: the saved mark only after a check-in with no warning signs; L1/L2 get none
+            (no celebration after red flags, FRONTEND_REDESIGN §2 and §7.5) */}
+        {level === 'L0' && (
+          <span
+            aria-hidden="true"
+            className="saved-mark grid size-12 place-items-center rounded-full bg-primary-soft text-primary"
+          >
+            <Check className="size-7" strokeWidth={2.5} />
+          </span>
+        )}
         <h1
           ref={heading}
           tabIndex={-1}
@@ -131,7 +141,14 @@ export function AdviceScreen({
           {key === 'msg_mood_support' && <SymptomHelpline which="mental_health" />}
         </Card>
       ))}
-      <Button className="min-h-12 w-full lg:w-auto lg:self-start" onClick={onDone}>
+      {/* DEC-126: Done answers with a vibration only (no motion on L1 screens) and moves on at once */}
+      <Button
+        className="min-h-12 w-full lg:w-auto lg:self-start"
+        onClick={() => {
+          haptic()
+          onDone()
+        }}
+      >
         {level === 'L1' ? 'I understand' : 'Done'}
       </Button>
     </section>

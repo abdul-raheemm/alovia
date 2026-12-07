@@ -99,7 +99,7 @@ export function CheckboxField({ label, error, id, ...props }: CheckboxProps) {
 export function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null
   return (
-    <p id={id} className="flex items-center gap-1 text-sm text-urgent">
+    <p id={id} data-field-error className="flex items-center gap-1 text-sm text-urgent">
       <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
       {message}
     </p>

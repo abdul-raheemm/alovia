@@ -31,6 +31,9 @@ Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environme
 
 ## Current state
 
+### Feedback and rubber band (2026-12-07, DEC-126, DEC-127)
+- Saved mark and haptics, jump to the missing field (Log, Urgent), rubber band in both apps on touch phones. Open: 400 ms fixes (DEC-128); real-phone check.
+
 ### Patient app: tappable cards and notification bell (2026-12-07, DEC-124, DEC-125)
 - Lone links are page cards, sources are citation cards (`components/LinkCards.tsx`); the Home notification bar became a header bell with a sheet (`components/NotificationBell.tsx`). Open: check both on a real phone; source cards for Calendar and symptom advice; "Earlier" notifications; tool-ui licence in CREDITS.
 

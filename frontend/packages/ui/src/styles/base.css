@@ -191,3 +191,63 @@
   min-height: 2.75rem;
   min-width: 2.75rem;
 }
+
+/* DEC-126 feedback pulse: a quick swell, transform only. Played once by `pulse()` (feedback.ts);
+   the global reduced-motion rule above makes it instant. */
+@keyframes alovia-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pulse {
+  animation: alovia-pulse 400ms var(--ease-out-strong);
+}
+
+/* DEC-126 "Saved" mark: the check pops in and a ring grows from it and fades (transform and
+   opacity only). Used only after a saved check-in with no warning signs (L0). */
+@keyframes alovia-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes alovia-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.saved-mark {
+  position: relative;
+  animation: alovia-pop var(--duration-slow) var(--ease-out-strong) both;
+}
+.saved-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-primary);
+  border-radius: 9999px;
+  opacity: 0;
+  animation: alovia-ring 600ms var(--ease-out-strong) 150ms;
+}
+
+/* DEC-127: where the app's own rubber band runs (touch phones that do not bounce natively), the
+   browser's stretch, scroll chaining and pull-to-refresh step aside for it */
+html[data-rubber],
+html[data-rubber] * {
+  overscroll-behavior: none;
+}
