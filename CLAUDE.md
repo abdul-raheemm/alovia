@@ -15,7 +15,7 @@ At the start of **every** session, read in this order:
 4. `docs/tracking/PROGRESS.md` (what is next).
 5. The last entry of `docs/tracking/HISTORY.md`.
 6. The **Lessons** in `docs/tracking/ERROR_LOG.md`.
-7. The documents for the current task: the module spec in `docs/modules/`, plus `PRD.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN_SYSTEM.md`, `UX_FLOWS.md`, `SECURITY.md`, `CODE_STYLE.md`, `TESTING.md` as relevant.
+7. The documents for the current task: the module spec in `docs/modules/`, plus `PRD.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN_SYSTEM.md`, `UX_FLOWS.md`, `SECURITY.md`, `CODE_STYLE.md`, `TESTING.md` as relevant. Before building or changing UI, also read the root `DESIGN.md` (its learned design rules).
 
 Then summarise your understanding in a few lines and list any conflict or missing information **before** proposing work.
 

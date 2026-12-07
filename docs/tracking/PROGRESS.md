@@ -97,7 +97,8 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Patient redesign step 8, `/mobile-native`: tap-highlight off, press dimming on links, `touch-action: manipulation`, no label selection on controls, overscroll contained in sheets and Log, status bar colour follows the in-app theme — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 9, `/break-ui`: worst realistic data at 320/375/1280 px; fixed the squashed doctor icon on long names (Doctor notes, My results), the dangling "·" in the Home summary on phones, and the cut "Calen…" nav label at 320 px; new 320 px worst-case E2E — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 10, `/review-animations`: month image fades only when a new month starts (was every Home visit, §7.3); instant press dim on links; "Back to today" glide moves only the marker (motion value) — Raheem + Claude Code — 2026-12-07
-- [ ] Patient redesign next: `/learn-taste` (owner types it); check the mobile-native items on a real phone
+- [x] Patient redesign step 11, `/learn-taste`: palette rule in `DESIGN.md`, colour-literal lint rule, `DESIGN.md` added to the CLAUDE.md reading list — Raheem + Claude Code — 2026-12-07
+- [ ] Patient redesign: check the mobile-native items on a real phone
 - [ ] Owner decisions from `/review-animations`: keep the Home card rise now that the henna line has its moment? one haptic pulse per week instead of per day (§7.2)?
 - [ ] Owner decisions from `/break-ui`: shorten the past appointments list (latest 5 + "Show all")? drop ", 0 days" in "1 week, 0 days pregnant" (Journey §4.3 wording)?
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.

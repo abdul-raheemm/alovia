@@ -26,6 +26,20 @@ export default tseslint.config(
     // CODE_STYLE.md §9: no console.log in committed code; errors go through reportError
     rules: { 'no-console': 'error' },
   },
+  // DESIGN.md › Color: components use tokens from DESIGN_SYSTEM.md §3, never a colour literal
+  {
+    files: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...['Literal', 'TemplateElement'].map((node) => ({
+          selector: `${node}[${node === 'Literal' ? 'value' : 'value.raw'}=/#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\\b|\\b(?:rgba?|hsla?|oklch|oklab)\\(/]`,
+          message:
+            'Use a colour token (var(--color-…) or a Tailwind token class), not a raw colour. See DESIGN.md › Color.',
+        })),
+      ],
+    },
+  },
   // build tooling (not app code) may print progress
   { files: ['scripts/**'], rules: { 'no-console': 'off' } },
 )
