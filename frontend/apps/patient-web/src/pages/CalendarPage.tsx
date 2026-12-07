@@ -311,7 +311,8 @@ function PhoneMonths({
         aria-hidden="true"
         className="sticky top-0 z-30 grid grid-cols-[2rem_repeat(7,minmax(0,1fr))] border-b border-border bg-bg py-1 text-center text-xs font-semibold text-muted"
       >
-        <span />
+        {/* names the week gutter ("W24") so it is not read as a code (clarify step) */}
+        <span>Wk</span>
         {Array.from({ length: 7 }, (_, i) => (
           <span key={i}>{WEEKDAY[(weekStartsOn + i) % 7]}</span>
         ))}

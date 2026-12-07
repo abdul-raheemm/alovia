@@ -339,7 +339,7 @@ Interior is defined by the Symptom spec; this section defines only the surface.
 
 **Range.** Bounded: from the first day of the pregnancy to the due date plus 2 weeks. Not infinite.
 
-**Phone layout.** One vertical scroll of months. Weekday letters pinned at the top; the current month header is sticky. A **week-number gutter** shows "W24" at the start of each row. Seven columns at 375 px give cells of about 44 px, which meets the touch rule. Today has a primary outline and bold numeral. A **Jump to today** button appears only when today is well off-screen. A visible "What these mean" link opens the legend (Clue hides its legend behind an unexplained icon).
+**Phone layout.** One vertical scroll of months. Weekday letters pinned at the top; the current month header is sticky. A **week-number gutter** shows "W24" at the start of each row, under a "Wk" column label in the pinned weekday row (clarify step, 2026-12-07). Seven columns at 375 px give cells of about 44 px, which meets the touch rule. Today has a primary outline and bold numeral. A **Jump to today** button appears only when today is well off-screen. A visible "What these mean" link opens the legend (Clue hides its legend behind an unexplained icon).
 
 **Desktop layout.** One month grid at a time with previous, next and Today controls, and a day-detail panel on the right (master and detail). Cells are larger and can show up to two markers plus "+n".
 
