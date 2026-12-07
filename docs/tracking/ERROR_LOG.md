@@ -919,3 +919,13 @@ Fix: explicit check that throws when the element is missing.
 Verified by: second `check_all.sh` run → `All checks passed.`
 Prevention: none needed beyond the fix (the lint rule caught it).
 Category: test
+
+### ERR-088 — 2026-12-07 — New status-bar test timed out on the theme radio
+Who: Claude Code
+Phase / task: patient redesign, `/mobile-native`
+What happened: `shell.spec.ts` "phone status bar colour follows the in-app theme" hit the 60 s test timeout on `getByRole('radio', { name: 'Dark' }).check()`.
+Cause: the theme switch hides the real radio visually and shows a styled label; Playwright waited for the hidden input to become clickable.
+Fix: the test taps the visible "Dark" label, as a user does.
+Verified by: the test passes alone; full phone-light run → 131 passed, 6 skipped. (One all-projects run had `quality.spec.ts` "patient screens … 44 px targets" fail once; it passed alone and in the phone-light run, so it was treated as load, not a defect.)
+Prevention: none beyond the fix.
+Category: test

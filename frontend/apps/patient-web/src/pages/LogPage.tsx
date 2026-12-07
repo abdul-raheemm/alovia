@@ -128,7 +128,9 @@ function SheetFrame({
         </h1>
         {week != null && <span className="pr-3 text-sm text-muted">Week {week}</span>}
       </header>
-      <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-4">{children}</div>
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-4">
+        {children}
+      </div>
       {footer && (
         <div className="border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           {footer}
@@ -475,7 +477,7 @@ function PuqeSheet({
             {title}
           </h2>
         </header>
-        <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
+        <div className="flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-4">
           {v.puqe_questions.map((q, i) => (
             <ChipChoiceGroup
               key={q.id}

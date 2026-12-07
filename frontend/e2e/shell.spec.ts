@@ -109,3 +109,21 @@ test('doctor glass falls back to solid surfaces for forced colours (DEC-119)', a
   await page.emulateMedia({ forcedColors: 'active' })
   expect(await filter()).toBe('none')
 })
+
+test('phone status bar colour follows the in-app theme, not only the OS one', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await signInAsPatient(page)
+  await page.route('**/api/v1/patient/journey/home', (r) =>
+    r.fulfill({ json: { data: HOME, error: null } }),
+  )
+  await page.goto(`${PATIENT}/more`)
+  const colours = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('meta[name="theme-color"]')].map((m) =>
+        m.getAttribute('content'),
+      ),
+    )
+  await expect.poll(colours).toEqual(['#ffffff', '#ffffff'])
+  await page.getByText('Dark', { exact: true }).click()
+  await expect.poll(colours).toEqual(['#221d2e', '#221d2e'])
+})

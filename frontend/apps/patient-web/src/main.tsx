@@ -10,6 +10,22 @@ import { createRoot } from 'react-dom/client'
 import { missingConfig } from './app/config'
 
 watchSystemTheme()
+
+// mobile-native: the phone status bar takes the header colour of the theme chosen in the app,
+// which can differ from the OS setting the theme-color media queries follow.
+function syncThemeColor() {
+  const surface = getComputedStyle(document.documentElement)
+    .getPropertyValue('--color-surface')
+    .trim()
+  if (!surface) return // styles not applied yet: keep the static values from index.html
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+    meta.setAttribute('content', surface)
+}
+syncThemeColor()
+new MutationObserver(syncThemeColor).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme'],
+})
 const root = createRoot(document.getElementById('root') as HTMLElement)
 
 if (missingConfig.length > 0) {

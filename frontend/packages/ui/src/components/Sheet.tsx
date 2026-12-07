@@ -38,7 +38,7 @@ export function Sheet({
         onClose()
       }}
       className={cn(
-        'm-0 h-dvh max-h-none w-full max-w-none border-0 bg-bg p-0 text-text backdrop:bg-black/40 lg:ml-auto lg:w-[480px] lg:border-l lg:border-border',
+        'm-0 h-dvh max-h-none w-full max-w-none overscroll-contain border-0 bg-bg p-0 text-text backdrop:bg-black/40 lg:ml-auto lg:w-[480px] lg:border-l lg:border-border',
         className,
       )}
     >

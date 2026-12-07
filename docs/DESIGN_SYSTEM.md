@@ -170,7 +170,7 @@ Long forms stay within a readable width on laptops (`max-w-xl` to `max-w-3xl`); 
 
 **More list (patient):** each More section has its heading outside a card, like the Home sections; the card holds full-width rows (at least 56 px, hairline dividers, a muted chevron) instead of loose underlined links.
 
-**Browser surfaces (both apps):** native controls follow the theme (`color-scheme` light/dark, `accent-color` and caret in `primary`); selected text uses `primary-soft`.
+**Browser surfaces (both apps):** native controls follow the theme (`color-scheme` light/dark, `accent-color` and caret in `primary`); selected text uses `primary-soft`. Phones (mobile-native): no tap-highlight flash; links dim to 60 % while pressed; controls use `touch-action: manipulation` and their labels cannot be long-press selected; sheets and Log panes contain their own overscroll; the patient status bar (`theme-color`) is the header's `surface` colour for the theme chosen in the app.
 
 **Pregnancy ring (patient Home, FRONTEND_REDESIGN §7.2):** SVG 320×320, radius 140; one fine "henna" line (stroke 10) up to today, deepening from `--color-arc-1` to `--color-arc-3`, with a fine inner line and dots where trimesters 2 and 3 begin; 3° trimester gaps; weeks to come as a dotted guide (DEC-120); 300 px wide on phones, 340 px on laptops; the drag marker is a 44 px `surface` bubble with a `primary` outline and `text` label; the month image sits on a round disc (`surface`, white in dark mode). Float 4 px / 6 s, a 300 ms month fade and, on the first Home load, the henna line drawing in week by week (DEC-123), all off with reduced motion.
 

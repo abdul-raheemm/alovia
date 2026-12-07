@@ -18,6 +18,33 @@
     color-scheme: light;
     accent-color: var(--color-primary);
     caret-color: var(--color-primary);
+    /* mobile-native: no grey tap flash (controls have their own press state), no landscape
+       font inflation */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* mobile-native: click fires at once (no double-tap-zoom wait); a long press on a control
+     does not select its label. Content text stays selectable. */
+  a,
+  button,
+  label,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button,
+  summary,
+  [role='button'] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* links had only the browser's tap flash as press feedback: dim while pressed instead */
+  a {
+    transition: opacity var(--duration-fast) var(--ease-out-strong);
+  }
+  a:active {
+    opacity: 0.6;
   }
   html[data-theme='dark'] {
     color-scheme: dark;
