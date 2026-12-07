@@ -1053,4 +1053,4 @@ Done:
 - Errors: ERR-096, ERR-097, ERR-098.
 Checks: `npm test` 102 passed; eslint, tsc, prettier clean; patient-web build ok; full E2E 256 passed, 43 skipped, 1 failed (ERR-098, flaky, unrelated; passed on re-run).
 Next step: owner checks vibration, rubber band, bell and cards on a real phone.
-
+- Flaky shell loading test fixed with owner approval (ERR-098): retrying `toHaveCSS`; 30/30 runs passed, and a must-fail copy without reduced motion fails.

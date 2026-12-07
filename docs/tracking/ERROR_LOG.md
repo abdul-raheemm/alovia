@@ -3,6 +3,7 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- Style checks in E2E use `toHaveCSS` (it retries), not a one-time `evaluate(getComputedStyle)`: a re-rendered element reads as "" (ERR-098).
 - Never start a second Playwright run while one is going: it shares the dev servers and stops them when it ends (ERR-097).
 - One-time side effects (vibration, sound) go in event or request handlers, never in mount effects: StrictMode runs those twice (ERR-091).
 - `touch-action` on SVG child elements (`<g>`, `<circle>`) is ignored by phone browsers; a draggable SVG part needs a non-passive `touchstart` listener that calls `preventDefault()` (ERR-086).
@@ -1027,8 +1028,8 @@ Who: Claude Code
 Phase / task: smaller "Change pregnancy dates" card (found in the full run)
 What happened: `shell.spec.ts` "while home loads: skeleton, no pulse with reduced motion" failed once in the full run (256 passed, 1 failed) and 1 of 10 repeats: `expect(pulse).toBe('none')`, received `""`.
 Cause (likely): the test finds the first skeleton, then reads its animation in a second step; if React replaces that skeleton in between, the browser gives an empty style for the removed element. Not caused by this change (it happens before Home loads).
-Fix: not changed yet; the test is left as is until the owner approves a fix (CLAUDE.md rule 9). Proposed: `await expect(skeleton).toHaveCSS('animation-name', 'none')`, which re-reads until it holds and checks the same thing.
-Verified by: re-ran alone, passed; 10 repeats, 9 passed.
+Fix (owner approved "Yes, fix it"): the check is now `await expect(skeleton).toHaveCSS('animation-name', 'none')`, which re-reads until it holds and checks the same thing.
+Verified by: before: 10 repeats, 9 passed. After: 30 repeats on phone-light + laptop-dark, 30 passed; a copy without reduced motion fails (received "pulse"), so the test still catches a pulsing skeleton.
 Prevention: style checks use `toHaveCSS` (retries) instead of a one-time `evaluate`.
 Category: test
 

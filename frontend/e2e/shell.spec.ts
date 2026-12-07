@@ -88,11 +88,8 @@ test('while home loads: skeleton, no pulse with reduced motion, the bar still wo
   await page.goto(`${PATIENT}/home`)
   const loading = page.getByRole('status', { name: 'Loading' })
   await expect(loading).toBeVisible()
-  const pulse = await loading
-    .locator('[data-skeleton]')
-    .first()
-    .evaluate((e) => getComputedStyle(e).animationName)
-  expect(pulse).toBe('none')
+  // toHaveCSS re-reads until it holds: React may swap the skeleton between finding and reading it
+  await expect(loading.locator('[data-skeleton]').first()).toHaveCSS('animation-name', 'none')
   await expectNoA11yViolations(page)
   // the fallback items keep the bar usable
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'More' }).click()
