@@ -1043,3 +1043,14 @@ Checks: `npm test` 102 passed; eslint, tsc (both apps + e2e), prettier on source
 - Errors: ERR-091 to ERR-095.
 Checks: `npm test` 102 passed; eslint, tsc (both apps + e2e), prettier on source clean; both builds ok; responsiveness spec 10/10 runs passed; full E2E 254 passed, 43 skipped, 3 failed from a dev-server load error (ERR-095), those 3 then passed alone and 3 more times each (102 passed, 0 failed).
 Next step: owner checks vibration, rubber band, bell and cards on a real phone.
+
+## Session 59 — 2026-12-07 — "Change pregnancy dates" as a small page card
+Who: Raheem + agent: Claude Code
+Done:
+- Pushed Sessions 57-58 to `main` (rebased onto two README author commits).
+- Owner: the "Change pregnancy dates" link under the ring was missed in DEC-125. It is now a `PageCard` with a new `small` option (`LinkCards.tsx`): a quiet centred pill (muted text, small icon, 44 px tap height) because the owner did not want it to stand out. Home screenshots `patient-home` 375/1280, light/dark updated.
+- README rewritten for outside readers: what Alovia is, why the pregnancy journey comes first (the doctor dashboard is an addition for clinics and hospitals), what it does not do, basic run steps, and an Authors list with a placeholder first.
+- Errors: ERR-096, ERR-097, ERR-098.
+Checks: `npm test` 102 passed; eslint, tsc, prettier clean; patient-web build ok; full E2E 256 passed, 43 skipped, 1 failed (ERR-098, flaky, unrelated; passed on re-run).
+Next step: owner checks vibration, rubber band, bell and cards on a real phone.
+

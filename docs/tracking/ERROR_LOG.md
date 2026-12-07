@@ -3,6 +3,7 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- Never start a second Playwright run while one is going: it shares the dev servers and stops them when it ends (ERR-097).
 - One-time side effects (vibration, sound) go in event or request handlers, never in mount effects: StrictMode runs those twice (ERR-091).
 - `touch-action` on SVG child elements (`<g>`, `<circle>`) is ignored by phone browsers; a draggable SVG part needs a non-passive `touchstart` listener that calls `preventDefault()` (ERR-086).
 - Check ports 5173/5174 immediately before every E2E run, not once per session: the owner may start a dev server in between; while it runs, run copies of the specs against a private port (5184) instead (ERR-084).
@@ -1000,3 +1001,34 @@ Fix: none needed in code; re-ran the failed tests (3 passed), then each 3 times 
 Verified by: the re-runs above.
 Prevention: when a full run fails with "Failed to fetch dynamically imported module", re-run the failed tests before looking for a code cause.
 Category: tool
+
+### ERR-096 — 2026-12-07 — Screenshot update kept the old picture
+Who: Claude Code
+Phase / task: smaller "Change pregnancy dates" card
+What happened: `--update-snapshots` reported "1 passed" but the saved Home screenshot still showed the large card.
+Cause: the snapshot test allows 1% different pixels (`maxDiffPixelRatio: 0.01`); the smaller card changed less than that, so Playwright kept the old file.
+Fix: re-ran with `--update-snapshots=all`, then looked at the saved picture.
+Verified by: the saved `patient-home-375-dark` screenshot shows the small pill.
+Prevention: after updating a screenshot, open the saved file; use `--update-snapshots=all` for small visual changes.
+Category: tool
+
+### ERR-097 — 2026-12-07 — Full E2E run broken by a second Playwright run
+Who: Claude Code
+Phase / task: smaller "Change pregnancy dates" card
+What happened: full E2E: 242 passed, 15 failed with `net::ERR_CONNECTION_REFUSED at http://localhost:5173/...`.
+Cause: while the full run was going, I started a second Playwright run (screenshot update); it reused the running dev servers and stopped them when it finished, so the full run lost its server.
+Fix: re-ran the full suite with nothing else running.
+Verified by: the clean full run (see HISTORY Session 59).
+Prevention: never start a second Playwright run while one is going; wait for it to finish.
+Category: tool
+
+### ERR-098 — 2026-12-07 — Shell loading test fails about 1 run in 10
+Who: Claude Code
+Phase / task: smaller "Change pregnancy dates" card (found in the full run)
+What happened: `shell.spec.ts` "while home loads: skeleton, no pulse with reduced motion" failed once in the full run (256 passed, 1 failed) and 1 of 10 repeats: `expect(pulse).toBe('none')`, received `""`.
+Cause (likely): the test finds the first skeleton, then reads its animation in a second step; if React replaces that skeleton in between, the browser gives an empty style for the removed element. Not caused by this change (it happens before Home loads).
+Fix: not changed yet; the test is left as is until the owner approves a fix (CLAUDE.md rule 9). Proposed: `await expect(skeleton).toHaveCSS('animation-name', 'none')`, which re-reads until it holds and checks the same thing.
+Verified by: re-ran alone, passed; 10 repeats, 9 passed.
+Prevention: style checks use `toHaveCSS` (retries) instead of a one-time `evaluate`.
+Category: test
+

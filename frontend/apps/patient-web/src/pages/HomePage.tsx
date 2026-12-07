@@ -1,6 +1,6 @@
 import { userMessage, type JourneyHome } from '@alovia/shared'
 import { Button, Card, CardSkeleton, cn, ErrorState, RingSkeleton, Skeleton } from '@alovia/ui'
-import { Eye, Info } from 'lucide-react'
+import { CalendarCog, Eye, Info } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 
@@ -9,6 +9,7 @@ import { monthOfWeek, todayDay, weekStartDate } from '../app/ring'
 import { useJourneyHome } from '../app/useJourneyHome'
 import { useNotifications } from '../app/useNotifications'
 import { EndedHome } from '../components/journey/EndedHome'
+import { PageCard } from '../components/LinkCards'
 import {
   MonthsStrip,
   SizeLine,
@@ -160,11 +161,7 @@ function RingColumn({
       )}
       <SizeLine size={data.size} messages={data.messages} />
       {!previewing && (
-        <p className="text-center text-sm">
-          <Link className="tap" to="/dates">
-            Change pregnancy dates
-          </Link>
-        </p>
+        <PageCard small to="/dates" icon={CalendarCog} label="Change pregnancy dates" />
       )}
     </div>
   )
