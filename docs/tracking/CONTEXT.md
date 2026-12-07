@@ -31,8 +31,9 @@ Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environme
 
 ## Current state
 
-### Patient app redesign — in progress (2026-12-07, DEC-120)
-- Impeccable critique of the patient phone app scored 26/40; owner chose "look & colour first, warm & calm, full redesign", keeping the original palette. Step 1 done: the "Mehendi" ring. Next: distill/layout, harden, clarify, animate, polish (one commit each).
+### Patient app redesign — done (2026-12-07, DEC-120 to DEC-123)
+- Impeccable critique (26/40) → "Mehendi" ring on the original palette (DEC-120), one "Up next" card (DEC-121), Home rhythm, one-handed urgent flow (DEC-122), Calendar "Wk" label, henna draw-in (DEC-123), polish (More rows, themed native controls), mobile-native (tap, press, overscroll, status bar), break-ui (320 px fixes + worst-case E2E), review-animations (month fade only on a new month, lighter marker glide), learn-taste (palette rule in `DESIGN.md`, colour-literal lint rule). One commit each, all on `main`.
+- Open: check the mobile-native items on a real phone; owner decisions listed in PROGRESS (past appointments length, "0 days" wording, Home card rise, haptics per week).
 
 ### Owner's manual testing — in progress (2026-12-06)
 - Ring marker touch fix done (ERR-086). Patient "My results" already works end to end but shows "pending approval" until the owner supplies the 6 doctor-approved `result_template_*` texts (Dashboard §10). Open: whole-ring drag (owner to plan later).
