@@ -59,3 +59,4 @@ Third-party fonts, icons, illustrations and content sources: `docs/legal/CREDITS
 
 Authors
 Syed Abdul Raheem
+Afifa Begum
