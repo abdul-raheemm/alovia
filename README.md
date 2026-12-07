@@ -56,3 +56,6 @@ Open the repo in Claude Code and paste the prompt in `docs/START_PROMPT.md`. The
 
 ## Licences and credits
 Third-party fonts, icons, illustrations and content sources: `docs/legal/CREDITS.md`.
+
+Authors
+Syed Abdul Raheem
