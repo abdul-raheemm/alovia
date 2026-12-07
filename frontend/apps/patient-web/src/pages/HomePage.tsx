@@ -65,7 +65,8 @@ export function HomePage() {
         ) : (
           <OnboardingCard data={data} />
         )}
-        <div className={cn('flex flex-col gap-6', rise && 'home-rise')}>
+        {/* sections sit 40 px apart, their own parts 12 px apart: one clear rhythm */}
+        <div className={cn('flex flex-col gap-10', rise && 'home-rise')}>
           {/* §7.2 (b): a previewed week is read-only, so no log action while previewing */}
           <UpNextCard
             showLog={preview === null}
@@ -160,7 +161,7 @@ function RingColumn({
       )}
       <SizeLine size={data.size} messages={data.messages} />
       {!previewing && (
-        <p className="text-sm">
+        <p className="text-center text-sm">
           <Link className="tap" to="/dates">
             Change pregnancy dates
           </Link>

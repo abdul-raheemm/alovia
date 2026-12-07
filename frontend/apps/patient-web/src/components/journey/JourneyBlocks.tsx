@@ -175,11 +175,10 @@ export function UpNextCard({
   if (!showLog && !appointment && !geneticCheck) return null
   const row = 'flex min-h-14 items-center gap-3 py-2'
   return (
-    <section aria-labelledby="up-next-heading">
+    <section aria-labelledby="up-next-heading" className="flex flex-col gap-3">
+      {/* heading outside the card, like every other Home section (layout step) */}
+      <h2 id="up-next-heading">Up next</h2>
       <Card className="flex flex-col divide-y divide-border py-2">
-        <h2 id="up-next-heading" className="py-2 text-lg">
-          Up next
-        </h2>
         {showLog && (
           <div className={cn(row, 'flex-wrap justify-between')}>
             <Link
