@@ -10,12 +10,10 @@ import { useJourneyHome } from '../app/useJourneyHome'
 import { useNotifications } from '../app/useNotifications'
 import { EndedHome } from '../components/journey/EndedHome'
 import {
-  GeneticCheckCard,
   MonthsStrip,
-  NextAppointmentCard,
-  QuickLogCard,
   SizeLine,
   StageSection,
+  UpNextCard,
   WeekStrip,
   WeeklySummary,
 } from '../components/journey/JourneyBlocks'
@@ -69,7 +67,12 @@ export function HomePage() {
         )}
         <div className={cn('flex flex-col gap-6', rise && 'home-rise')}>
           {/* §7.2 (b): a previewed week is read-only, so no log action while previewing */}
-          {preview === null && <QuickLogCard loggedToday={data.logged_today} />}
+          <UpNextCard
+            showLog={preview === null}
+            loggedToday={data.logged_today}
+            appointment={data.next_appointment}
+            geneticCheck={data.genetic_check}
+          />
           {pregnancy && (
             <StageSection
               items={data.stage_items}
@@ -79,9 +82,7 @@ export function HomePage() {
             />
           )}
           {data.weekly_summary && <WeeklySummary summary={data.weekly_summary} />}
-          {data.next_appointment && <NextAppointmentCard appointment={data.next_appointment} />}
           <StatusCards />
-          {data.genetic_check && <GeneticCheckCard check={data.genetic_check} />}
           {pregnancy && <WeekStrip />}
           {pregnancy && data.months.length > 0 && (
             <MonthsStrip months={data.months} currentMonth={pregnancy.month} />

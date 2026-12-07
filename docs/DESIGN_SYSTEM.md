@@ -175,7 +175,7 @@ Long forms stay within a readable width on laptops (`max-w-xl` to `max-w-3xl`); 
 **Sheets:** native `<dialog>` opened as a modal (DEC-113). Phone: full screen with an X; laptop: right panel, 480 px. Esc closes.
 
 ## 10. Cards
-Patient: surface, large radius, 20px padding, small shadow (light) / border (dark). Doctor: surface, medium radius, 16px padding, border. **Content-type marking (Journey D15):** educational content = primary-soft background with a small "Learn" label and source line; patient's own data = surface with "You logged"; doctor-confirmed = surface with a doctor icon and "From your doctor".
+Patient: surface, large radius, 20px padding, small shadow (light) / border (dark). Doctor: surface, medium radius, 16px padding, border. **Content-type marking (Journey D15):** educational content = primary-soft background with a small "Learn" label at the start of the source line (DEC-121); patient's own data = surface with "You logged"; doctor-confirmed = surface with a doctor icon and "From your doctor".
 
 ## 11. Navigation
 - **Patient, phone:** bottom nav bar with the items from `rules/journey/config.yaml` `nav_items` (DEC-040, DEC-112): Home, Calendar, Log (raised 56 px filled centre circle), Visits (opens Appointments), More. 64 px plus the safe-area inset, labels always shown at 14 px, the current tab on a `primary-soft` pill. Doctor notes is under More, with the "New doctor note" status card on Home (redesign step 4). Urgent button pinned top-right on every screen; notification bar at the top of Home, loaded together with the Home data behind one skeleton.

@@ -227,7 +227,7 @@ Tailwind breakpoints (design system section 15): phone below 640, small tablet 6
 | 4 | Headline block | "N weeks, D days pregnant" in the display font, then "X days to go · Due date" and the word "estimate" when `due_date_source = lmp_estimate` (Journey 4.3, 6.1) |
 | 5 | Preview chip | Only while scrubbing: "Viewing week 30 · Back to today" |
 | 6 | Size comparison line | "About the size of a [object]" with the Fluent Emoji icon, typical value and source. Hidden when no sourced value exists |
-| 7 | Quick log card | Shortcut to log; shows "logged today" if a check-in exists |
+| 7 | Up next card (DEC-121) | One card: "Log a symptom" (shows "Logged today" if a check-in exists), the next appointment (only if one exists) and the genetic check status (only if she has one). Rows 10 and the genetic status of row 11 live here now |
 | 8 | This stage | Learn card (primary-soft, "Learn" label, source line) with "Read more" |
 | 9 | This week's summary | "You logged" next to "Common at this stage", visually different |
 | 10 | Next appointment | Only if one exists |

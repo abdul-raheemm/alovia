@@ -88,7 +88,8 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [ ] Decide later: should the whole ring (not only the marker) be draggable? (owner)
 - [x] Patient phone critique (Impeccable, 26/40) and `frontend/apps/patient-web/PRODUCT.md` — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 1, "Mehendi" ring (DEC-120): fine line deepening arc-1 → arc-3, inner line, dotted guide, trimester dots; original palette kept; 4 Home snapshot baselines updated — Raheem + Claude Code — 2026-12-07
-- [ ] Patient redesign next steps, in order: `/impeccable distill` + `layout` (Home order, duplicate Log, "Learn" eyebrow), `harden` (urgent flow), `clarify` (Calendar), `animate`, `polish`
+- [x] Patient redesign step 2, distill (DEC-121): one "Up next" card replaces quick log, next appointment and genetic status cards; size note and source on one line; "Learn" label moved to the source line — Raheem + Claude Code — 2026-12-07
+- [ ] Patient redesign next steps, in order: `layout`, `harden` (urgent flow), `clarify` (Calendar), `animate`, `polish`
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment

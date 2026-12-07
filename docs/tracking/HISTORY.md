@@ -1005,3 +1005,4 @@ Done:
 - `.claude/launch.json`: patient-web entry added (local, untracked).
 Checks: typecheck, eslint, prettier pass; frontend 93 unit passed; `home-ring`, `journey-home`, `motion` E2E 32 passed, 2 skipped; `snapshots.spec.ts` patient-home 4 passed after update.
 Next step: `/impeccable distill` then `layout` on patient Home.
+- Step 2, `/impeccable distill` (DEC-121): "Up next" card (log, next appointment, genetic status) replaces three cards; size note and source on one line; "Learn" label moved to the source line. Checks: typecheck, eslint pass; Home, genetic, responsive, worst-case, quality E2E 61 passed, 5 skipped; 2 laptop Home baselines updated.

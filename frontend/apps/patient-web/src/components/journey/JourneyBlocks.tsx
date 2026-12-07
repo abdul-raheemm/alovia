@@ -46,10 +46,11 @@ export function SizeLine({ size, messages }: { size: JourneyHome['size']; messag
         />
         {sizeLine(size)}
       </p>
+      {/* one quiet line for the note and its source (DEC-121), both texts unchanged */}
       <p className="text-sm text-muted">
-        Source: {size.source.publisher} — {size.source.title}
+        {messageText(messages, 'msg_typical_not_yours')} Source: {size.source.publisher} —{' '}
+        {size.source.title}
       </p>
-      <p className="text-sm text-muted">{messageText(messages, 'msg_typical_not_yours')}</p>
     </div>
   )
 }
@@ -59,13 +60,14 @@ export function SizeLine({ size, messages }: { size: JourneyHome['size']; messag
 export function ContentCard({ item }: { item: JourneyContentItem }) {
   return (
     <article className="rounded-lg bg-primary-soft p-4">
-      <p className="mb-1 flex items-center gap-1 text-sm font-semibold text-primary">
-        <BookOpen aria-hidden="true" className="size-4" />
-        Learn
-      </p>
       <h3>{item.title}</h3>
       <p className="mt-1 whitespace-pre-line">{item.body}</p>
+      {/* D15 "Learn" label, kept with the source line rather than above the heading (DEC-121) */}
       <p className="mt-2 text-sm text-muted">
+        <span className="mr-2 inline-flex items-center gap-1 font-semibold text-primary">
+          <BookOpen aria-hidden="true" className="size-4" />
+          Learn
+        </span>
         Source:{' '}
         <a href={item.source.url} target="_blank" rel="noreferrer">
           {item.source.publisher} — {item.source.title}
@@ -155,21 +157,66 @@ export function MonthsStrip({
   )
 }
 
-/** §4.3 quick log shortcut. The "logged today" state arrives with Phase 3 (Module 7). */
-export function QuickLogCard({ loggedToday = false }: { loggedToday?: boolean }) {
+/** "Up next" (DEC-121): one card for what she can act on now, in place of three separate cards:
+ * the quick log shortcut with "Logged today" (§4.3), the next appointment (§4.3, only when one is
+ * upcoming) and the genetic check status (§10.4, only when she has an assessment). The log row is
+ * left out while a week is previewed (§7.2 b); with no rows the card is not shown. */
+export function UpNextCard({
+  showLog,
+  loggedToday = false,
+  appointment,
+  geneticCheck,
+}: {
+  showLog: boolean
+  loggedToday?: boolean
+  appointment?: JourneyHome['next_appointment']
+  geneticCheck?: string | null
+}) {
+  if (!showLog && !appointment && !geneticCheck) return null
+  const row = 'flex min-h-14 items-center gap-3 py-2'
   return (
-    <Card className="flex flex-wrap items-center justify-between gap-2">
-      <Link to="/log" className="flex min-h-11 items-center gap-3 no-underline">
-        <PenLine aria-hidden="true" className="size-6 shrink-0 text-primary" />
-        <span className="font-semibold text-text">Log a symptom</span>
-      </Link>
-      {loggedToday && (
-        <span className="flex items-center gap-1 text-sm text-muted">
-          <Check aria-hidden="true" className="size-4" />
-          Logged today
-        </span>
-      )}
-    </Card>
+    <section aria-labelledby="up-next-heading">
+      <Card className="flex flex-col divide-y divide-border py-2">
+        <h2 id="up-next-heading" className="py-2 text-lg">
+          Up next
+        </h2>
+        {showLog && (
+          <div className={cn(row, 'flex-wrap justify-between')}>
+            <Link
+              to="/log"
+              className="flex min-h-11 items-center gap-3 font-semibold text-primary no-underline"
+            >
+              <PenLine aria-hidden="true" className="size-6 shrink-0" />
+              Log a symptom
+            </Link>
+            {loggedToday && (
+              <span className="flex items-center gap-1 text-sm text-muted">
+                <Check aria-hidden="true" className="size-4" />
+                Logged today
+              </span>
+            )}
+          </div>
+        )}
+        {appointment && (
+          <div className={row}>
+            <CalendarClock aria-hidden="true" className="size-6 shrink-0 text-muted" />
+            <p>
+              <span className="block text-sm text-muted">Next appointment</span>
+              {/* date and time arrive already in the patient's local time (config timezone) */}
+              {appointment.title} — {appointmentWhen(appointment)}
+            </p>
+          </div>
+        )}
+        {geneticCheck && (
+          <Link to="/genetic" className={cn(row, 'text-text no-underline')}>
+            <Dna aria-hidden="true" className="size-6 shrink-0 text-muted" />
+            <span>
+              Genetic check: <strong>{GENETIC_CHECK_LABEL[geneticCheck] ?? geneticCheck}</strong>
+            </span>
+          </Link>
+        )}
+      </Card>
+    </section>
   )
 }
 
@@ -219,26 +266,6 @@ export function WeeklySummary({
         <ContentCard key={item.id} item={item} />
       ))}
     </section>
-  )
-}
-
-/** §4.3 next appointment block (shown only when one is upcoming). */
-export function NextAppointmentCard({
-  appointment,
-}: {
-  appointment: NonNullable<JourneyHome['next_appointment']>
-}) {
-  return (
-    <Card className="flex items-center gap-3">
-      <CalendarClock aria-hidden="true" className="size-6 shrink-0 text-primary" />
-      <div>
-        <h2 className="text-base">Next appointment</h2>
-        <p>
-          {/* date and time arrive already in the patient's local time (config timezone) */}
-          {appointment.title} — {appointmentWhen(appointment)}
-        </p>
-      </div>
-    </Card>
   )
 }
 
@@ -296,19 +323,5 @@ export function WeekStrip() {
         </Link>
       </p>
     </section>
-  )
-}
-
-/** §4.3 / §10.4 status card "Genetic check: …", shown only when she has an assessment. */
-export function GeneticCheckCard({ check }: { check: string }) {
-  return (
-    <Card>
-      <Link to="/genetic" className="flex items-center gap-3 no-underline">
-        <Dna aria-hidden="true" className="size-6 shrink-0 text-primary" />
-        <span className="text-text">
-          Genetic check: <strong>{GENETIC_CHECK_LABEL[check] ?? check}</strong>
-        </span>
-      </Link>
-    </Card>
   )
 }
