@@ -14,12 +14,23 @@ export function useNotifications() {
   })
 }
 
-/** POST /patient/notifications/{id}/read or /dismiss; either removes it from the bar. */
+/** POST /patient/notifications/{id}/read or /dismiss; either removes it from the list. It leaves
+ * the list at once (DEC-128: answer within 400 ms) and comes back if the server refuses. */
 export function useMarkNotification() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ id, action }: { id: string; action: 'read' | 'dismiss' }) =>
       api.post<null>(`/patient/notifications/${id}/${action}`, {}),
+    onMutate: async ({ id }) => {
+      await queryClient.cancelQueries({ queryKey: NOTIFICATIONS_KEY })
+      const before = queryClient.getQueryData<Notification[]>(NOTIFICATIONS_KEY)
+      queryClient.setQueryData<Notification[]>(NOTIFICATIONS_KEY, (list) =>
+        list?.filter((n) => n.id !== id),
+      )
+      return { before }
+    },
+    onError: (_error, _vars, context) =>
+      queryClient.setQueryData(NOTIFICATIONS_KEY, context?.before),
     onSettled: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY }),
   })
 }

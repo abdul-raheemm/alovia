@@ -3,6 +3,7 @@
 Every error the agent meets (failed command, failing test, bug found, wrong assumption, tool problem) gets an entry, even if fixed in a minute. Read the **Lessons** section at the start of every session.
 
 ## Lessons (keep short; one line each; newest first)
+- One-time side effects (vibration, sound) go in event or request handlers, never in mount effects: StrictMode runs those twice (ERR-091).
 - `touch-action` on SVG child elements (`<g>`, `<circle>`) is ignored by phone browsers; a draggable SVG part needs a non-passive `touchstart` listener that calls `preventDefault()` (ERR-086).
 - Check ports 5173/5174 immediately before every E2E run, not once per session: the owner may start a dev server in between; while it runs, run copies of the specs against a private port (5184) instead (ERR-084).
 - Backend test errors like "tenant/user ... not found" mean a paused Supabase project, not a code bug: ask the owner to resume it (ERR-083).
@@ -949,3 +950,53 @@ Fix: both motion tests read `dialog[data-sheet][open]` (the open sheet), which i
 Verified by: motion, notifications, shell, quality, worst-case E2E on phone-light + laptop-dark → 34 passed, 6 skipped.
 Prevention: E2E selectors for sheets target the open one.
 Category: test
+
+### ERR-091 — 2026-12-07 — The L0 save vibrated twice
+Who: Claude Code
+Phase / task: success pulse (DEC-126)
+What happened: the feedback E2E counted two vibrations after an L0 save instead of one.
+Cause: the vibration ran in a mount effect of the advice screen; React StrictMode runs mount effects twice in development.
+Fix: the vibration moved into the save request's `onSuccess` handler in `LogPage.tsx`.
+Verified by: `e2e/feedback.spec.ts` on phone-light + laptop-dark → passed.
+Prevention: one-time side effects (vibration, sounds) run in event or request handlers, not in mount effects.
+Category: code
+
+### ERR-092 — 2026-12-07 — The rubber band never moved
+Who: Claude Code
+Phase / task: rubber band (DEC-127)
+What happened: the touch E2E saw no transform on `<main>` when pulling past the top.
+Cause: reaching the edge gave a pull distance of 0, which the code treated as "pulled back", so it reset the start point on every move.
+Fix: a move with distance 0 now returns early (`if (past === 0) return` in `rubberBand.ts`).
+Verified by: `e2e/feedback.spec.ts` rubber band test → passed; unit tests for `rubber` → passed.
+Prevention: a gesture test checks the moved state, not only that no error happened.
+Category: code
+
+### ERR-093 — 2026-12-07 — New feedback tests picked the wrong elements
+Who: Claude Code
+Phase / task: success pulse and rubber band (DEC-126, DEC-127)
+What happened: the urgent test clicked several checkboxes ("Test warning sign 1" also matched 10–12) and the touch test never moved the page.
+Cause: the name match was not exact; the touch started on the pregnancy ring, which handles its own touches and is correctly skipped.
+Fix: `exact: true` on the name; the touch starts below the ring (y=560).
+Verified by: `e2e/feedback.spec.ts` on phone-light + laptop-dark → passed.
+Prevention: name selectors that share a prefix use `exact: true`; touch tests start on plain page content.
+Category: test
+
+### ERR-094 — 2026-12-07 — The production timing check crashed the Appointments page
+Who: Claude Code
+Phase / task: 400 ms check (DEC-128)
+What happened: the one-off timing script showed an error screen on Appointments.
+Cause: the script's mock answered `[]`; the API returns `{upcoming: [], past: []}`. A test-data mistake, not an app bug.
+Fix: the mock was corrected; the permanent test uses the shared fixtures from `e2e/helpers.ts`.
+Verified by: timing re-run → Appointments within 34–112 ms like the other tabs.
+Prevention: mocks copy the response shape from `API.md` or the shared helpers, never a guess.
+Category: test
+
+### ERR-095 — 2026-12-07 — Three unrelated E2E tests failed once in the full run
+Who: Claude Code
+Phase / task: 400 ms fixes (DEC-128)
+What happened: full E2E run: 254 passed, 3 failed (`snapshots.spec.ts` patient-log 1280 light, `doctor-admin.spec.ts` rule review, `symptoms.spec.ts` urgent button); the web server log showed "Failed to fetch dynamically imported module: .../src/app/App.tsx" on ports 5173 and 5174.
+Cause: the Vite dev server could not serve the app module for a moment during the run, so those pages never loaded; not a code change (none of the three touches this session's code).
+Fix: none needed in code; re-ran the failed tests (3 passed), then each 3 times on phone-light + laptop-dark (102 passed, 0 failed).
+Verified by: the re-runs above.
+Prevention: when a full run fails with "Failed to fetch dynamically imported module", re-run the failed tests before looking for a code cause.
+Category: tool

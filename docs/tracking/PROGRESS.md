@@ -106,7 +106,7 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Notification bell (DEC-124): header bell with unread count on every patient screen opens a sheet (bottom sheet on phones, side panel on laptops) with unread notifications, dismiss, "Mark all read", empty state; Home notification bar removed; Journey D11/§4.2 updated — Raheem + Claude Code — 2026-12-07
 - [x] Feedback (DEC-126): L0 saved mark with ring and vibration; urgent sign rows and Submit pulse and vibrate; "I understand"/"Done" vibrate only; blocked or refused saves on Log and Urgent jump to the first field error — Raheem + Claude Code — 2026-12-07
 - [x] Rubber band (DEC-127): shared helper in both apps on touch phones (not iOS, not reduced motion); browser stretch and pull-to-refresh off there — Raheem + Claude Code — 2026-12-07
-- [ ] 400 ms audit fixes (DEC-128): bell read/dismiss at once, doctor Admin busy buttons, Visits/Home on a production build, permanent test
+- [x] 400 ms fixes (DEC-128): bell read/dismiss at once (optimistic, error if refused), doctor Admin Make primary/Remove/Add busy state, tab changes 34-112 ms on a production build (no change needed), permanent test `e2e/responsiveness.spec.ts` — Raheem + Claude Code — 2026-12-07
 - [ ] Check vibration and rubber band on a real phone
 - [ ] Decide later: "Earlier" (read) notifications in the bell (needs the API to return read ones); phone Back button closing sheets
 - [ ] Confirm the tool-ui licence for the Citation layout (`CREDITS.md`)

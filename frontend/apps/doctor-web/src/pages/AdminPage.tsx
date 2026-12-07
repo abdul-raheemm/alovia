@@ -186,6 +186,11 @@ function AssignmentCard({ p, doctors }: { p: AssignmentPatient; doctors: AdminDo
               {!d.is_primary && (
                 <Button
                   variant="ghost"
+                  loading={
+                    change.isPending &&
+                    change.variables?.kind === 'primary' &&
+                    change.variables.doctorId === d.doctor_id
+                  }
                   onClick={() => change.mutate({ kind: 'primary', doctorId: d.doctor_id })}
                   aria-label={`Make ${d.name} primary for ${p.patient_name}`}
                 >
@@ -194,6 +199,11 @@ function AssignmentCard({ p, doctors }: { p: AssignmentPatient; doctors: AdminDo
               )}
               <Button
                 variant="ghost"
+                loading={
+                  change.isPending &&
+                  change.variables?.kind === 'remove' &&
+                  change.variables.doctorId === d.doctor_id
+                }
                 onClick={() => change.mutate({ kind: 'remove', doctorId: d.doctor_id })}
                 aria-label={`Remove ${d.name} from ${p.patient_name}`}
               >
@@ -226,6 +236,7 @@ function AssignmentCard({ p, doctors }: { p: AssignmentPatient; doctors: AdminDo
           <Button
             variant="secondary"
             disabled={!pick}
+            loading={change.isPending && change.variables?.kind === 'add'}
             onClick={() => change.mutate({ kind: 'add', doctorId: pick })}
           >
             Add

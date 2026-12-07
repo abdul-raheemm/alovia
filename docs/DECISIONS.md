@@ -168,6 +168,14 @@ Alternatives: keep pull-to-refresh and bounce only inside sheets and strips.
 Reason: owner approved "as recommended" (2026-12-07): installed apps do not reload by pulling, and one consistent bounce everywhere.
 Consequences: no pull-to-refresh on Android; must be checked on a real phone.
 
+## DEC-128 — Every action answers within 400 ms (Doherty threshold, both apps)
+Date: 2026-12-07   Status: Accepted
+Context: the owner asked that every page of both apps respond within 400 ms. Measured on the production build with every API answer held back 1 s: tab changes 34–112 ms; the bell's dismiss waited for the server (about 2.5 s on the dev server); the doctor Admin buttons showed nothing while the server worked.
+Decision: a tap shows a response within 400 ms even when the server is slow. Dismiss and read in the notification sheet remove the item at once and put it back with an error message if the server refuses (optimistic update). Buttons that wait on the server show their busy state (the existing `Button loading`), now also Make primary, Remove and Add on the doctor Admin page. A permanent E2E test (`e2e/responsiveness.spec.ts`) times the bell, dismiss, Log, Save and urgent Submit with the API held back 1 s; `doctor-admin.spec.ts` checks the Remove busy state.
+Alternatives: optimistic updates on symptom saves and urgent submits (left out: the advice depends on the server's red-flag result, so it must not be guessed).
+Reason: owner request (2026-12-07), approved "as recommended": measure first, fix only what was slow.
+Consequences: a dismissed notification can reappear for a moment if the server refuses; the time limit is checked in the test browser, not on a real phone.
+
 ## Template for new entries
 
 ```

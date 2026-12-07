@@ -1038,4 +1038,8 @@ Done:
 - 400 ms audit (temporary spec, API held 1 s, dev server): all actions 62-325 ms except Visits 423 ms, Home 418 ms and bell dismiss 2,488 ms; code reading: doctor Admin link buttons show no busy state.
 - Docs: DEC-126, DEC-127, DESIGN_SYSTEM §14, FRONTEND_REDESIGN (L1 rule, haptics test row).
 Checks: `npm test` 102 passed; eslint, tsc (both apps + e2e), prettier on source clean; both builds ok; full E2E all projects 255 passed, 43 skipped, 0 failed.
-Next step: 400 ms fixes (DEC-128).
+- Committed as `76a5a2e` after owner approval ("Commit and fix them").
+- 400 ms fixes (DEC-128): production-build timing (API held 1 s) showed tab changes at 34-112 ms (the dev-server 418-423 ms was dev overhead); `useMarkNotification` now removes the item at once and restores it if the server refuses, with an error in the bell sheet; doctor Admin Make primary, Remove and Add show the busy state. New `e2e/responsiveness.spec.ts` times bell, dismiss, Log, Save and urgent Submit inside the page (tap to first drawn frame), all 0-105 ms; `doctor-admin.spec.ts` checks the Remove busy state. The first version timed from before Playwright's click to after it, which counted the tool's own work (440-600 ms in the full parallel run); it now measures in the page.
+- Errors: ERR-091 to ERR-095.
+Checks: `npm test` 102 passed; eslint, tsc (both apps + e2e), prettier on source clean; both builds ok; responsiveness spec 10/10 runs passed; full E2E 254 passed, 43 skipped, 3 failed from a dev-server load error (ERR-095), those 3 then passed alone and 3 more times each (102 passed, 0 failed).
+Next step: owner checks vibration, rubber band, bell and cards on a real phone.

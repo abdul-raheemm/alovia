@@ -105,6 +105,11 @@ export function NotificationBell() {
                 </button>
               </div>
             )}
+            {mark.isError && (
+              <div className="p-2">
+                <ErrorState message={userMessage(mark.error, 'patient')} />
+              </div>
+            )}
             {notifications.isPending ? (
               <div role="status" aria-label="Loading" className="flex flex-col gap-2 p-2">
                 <Skeleton className="h-14 rounded-lg" />

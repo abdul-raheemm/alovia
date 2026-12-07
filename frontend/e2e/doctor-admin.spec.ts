@@ -112,15 +112,17 @@ test('admin: invite, deactivate, keep one doctor, filter the log', async ({ page
       doctors: [{ doctor_id: 'd1', name: 'Dr One', is_primary: true, is_active: true }],
     },
   ])
-  await page.route('**/api/v1/admin/assignments?patient_id=*', (route) =>
-    route.fulfill({
+  // held back a moment so the busy state can be seen (DEC-128)
+  await page.route('**/api/v1/admin/assignments?patient_id=*', async (route) => {
+    await new Promise((done) => setTimeout(done, 600))
+    return route.fulfill({
       status: 409,
       json: {
         data: null,
         error: { code: 'CONFLICT', message: 'A patient must keep at least one assigned doctor.' },
       },
-    }),
-  )
+    })
+  })
   await json(page, '**/api/v1/admin/audit/actions', ['patient created'])
   let auditUrl = ''
   await page.route('**/api/v1/admin/audit?*', (route) => {
@@ -158,7 +160,10 @@ test('admin: invite, deactivate, keep one doctor, filter the log', async ({ page
   await expect(page.getByRole('button', { name: 'Reactivate Dr Two' })).toBeVisible()
   expect(toggled).toEqual({ name: 'Dr Two', specialty: null, is_active: false })
 
-  await page.getByRole('button', { name: 'Remove Dr One from Test Patient F' }).click()
+  const remove = page.getByRole('button', { name: 'Remove Dr One from Test Patient F' })
+  await remove.click()
+  // DEC-128: the button answers at once while the server works
+  await expect(remove).toHaveAttribute('aria-busy', 'true', { timeout: 400 })
   await expect(page.getByText('A patient must keep at least one assigned doctor.')).toBeVisible()
 
   await page.getByLabel('Action').selectOption('patient created')
