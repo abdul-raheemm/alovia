@@ -31,6 +31,9 @@ Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environme
 
 ## Current state
 
+### Patient app redesign — in progress (2026-12-07, DEC-120)
+- Impeccable critique of the patient phone app scored 26/40; owner chose "look & colour first, warm & calm, full redesign", keeping the original palette. Step 1 done: the "Mehendi" ring. Next: distill/layout, harden, clarify, animate, polish (one commit each).
+
 ### Owner's manual testing — in progress (2026-12-06)
 - Ring marker touch fix done (ERR-086). Patient "My results" already works end to end but shows "pending approval" until the owner supplies the 6 doctor-approved `result_template_*` texts (Dashboard §10). Open: whole-ring drag (owner to plan later).
 

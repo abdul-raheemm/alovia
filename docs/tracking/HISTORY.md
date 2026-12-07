@@ -995,3 +995,13 @@ Done:
 - Errors: ERR-086, ERR-087.
 Checks: `bash scripts/check_all.sh` — backend 561 passed; frontend 93 unit; build; E2E 240 passed, 42 skipped by design. `All checks passed.`
 Next step: owner supplies the 6 result template texts; then fill them in, add the E2E test and demo the share flow.
+
+## Session 56 — 2026-12-07 — Patient critique, PRODUCT.md, "Mehendi" ring (DEC-120)
+Who: Raheem + agent: Claude Code
+Done:
+- `/impeccable critique` of the patient app on phones: 26/40; top issues: urgent flow not built for one hand, Home has no hierarchy, one-note colour, Calendar orientation, thin motion. Detector: no findings.
+- `/impeccable init`: `frontend/apps/patient-web/PRODUCT.md` (patient app only; owner confirmed Priya's tired, one-handed, anxious situation and lavender for actions).
+- Redesign direction: two decision rounds; owner chose the Mehendi concept with the original colours. Ring redrawn as one fine line deepening from arc-1 to arc-3 with an inner line, dotted guide for weeks to come and trimester dots (`PregnancyRing.tsx`); finish review "fix", its four fixes applied (round start, today dot off the action colour, color-mix fallback, docs). DEC-120; DESIGN_SYSTEM §3.5 and §10, FRONTEND_REDESIGN §7.2 updated. 4 Home snapshot baselines updated (owner-authorised redesign).
+- `.claude/launch.json`: patient-web entry added (local, untracked).
+Checks: typecheck, eslint, prettier pass; frontend 93 unit passed; `home-ring`, `journey-home`, `motion` E2E 32 passed, 2 skipped; `snapshots.spec.ts` patient-home 4 passed after update.
+Next step: `/impeccable distill` then `layout` on patient Home.

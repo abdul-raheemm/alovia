@@ -2,10 +2,38 @@ import { animate, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 import { illustrationAlt, illustrationSrc } from '../../app/journey'
-import { angleOf, arcAngles, arcPath, dayAtPoint, MAX_DAY, pointAt } from '../../app/ring'
+import {
+  angleOf,
+  arcAngles,
+  arcPath,
+  dayAtPoint,
+  GAP_DEG,
+  MAX_DAY,
+  pointAt,
+  trimesterOf,
+} from '../../app/ring'
 
 const R = 140
-const STROKE = 22
+const STROKE = 10
+
+/** One [start angle, end angle, depth %] segment per elapsed week, kept inside its trimester arc
+ * (never across a gap). Depth runs 0 (week 0) to 100 (today), so the line deepens towards today. */
+function hennaWeeks(todayWeeks: number): [number, number, number, 0 | 1 | 2][] {
+  const out: [number, number, number, 0 | 1 | 2][] = []
+  for (let w = 0; w < todayWeeks; w++) {
+    const trimester = trimesterOf(w)
+    const [, arcEnd] = arcAngles(trimester)
+    // 0.3 degrees of overlap hides the hairline seam between butt-capped segments
+    const end = Math.min(arcEnd, angleOf(Math.min(w + 1, todayWeeks)) + 0.3)
+    // week 0 starts with a round, drawn end, pulled back half a stroke so the length stays true
+    const start = w === 0 ? angleOf(0) + CAP_DEG : angleOf(w)
+    const depth = todayWeeks <= 1 ? 100 : Math.round((w / (todayWeeks - 1)) * 100)
+    out.push([start, Math.max(start, end), depth, trimester])
+  }
+  return out
+}
+/** Half the stroke width as degrees of arc at radius R. */
+const CAP_DEG = (STROKE / 2 / R) * (180 / Math.PI)
 const ARC_COLOURS = ['var(--color-arc-1)', 'var(--color-arc-2)', 'var(--color-arc-3)']
 const RING_LABEL =
   'Pregnancy ring in three parts: first trimester weeks 0 to 13, second trimester weeks 14 to 27, third trimester weeks 28 to 42.'
@@ -83,8 +111,9 @@ export function PregnancyRing({
     onPreview(day)
   }
 
+  const todayWeeks = Math.min(today, MAX_DAY) / 7
   const [mx, my] = pointAt(angleOf(t), R)
-  const [tx, ty] = pointAt(angleOf(today / 7), R)
+  const [tx, ty] = pointAt(angleOf(todayWeeks), R)
   return (
     <div
       className="relative mx-auto aspect-square w-full max-w-[300px] lg:max-w-[340px]"
@@ -97,36 +126,65 @@ export function PregnancyRing({
         aria-label={RING_LABEL}
         className="absolute inset-0 size-full overflow-visible"
       >
+        {/* DEC-120 Mehendi: a dotted "pencil guide" for the whole ring (decorative) */}
         {([0, 1, 2] as const).map((i) => {
           const [a, b] = arcAngles(i)
-          const elapsedEnd = Math.min(b, angleOf(Math.min(today, MAX_DAY) / 7))
           return (
-            <g key={i}>
-              {/* weeks still to come: same colour at 35 percent (decorative) */}
-              <path
-                d={arcPath(a, b, R)}
-                stroke={ARC_COLOURS[i]}
-                strokeOpacity={0.35}
-                strokeWidth={STROKE}
-                fill="none"
-              />
-              {elapsedEnd > a && (
-                <path
-                  d={arcPath(a, elapsedEnd, R)}
-                  stroke={ARC_COLOURS[i]}
-                  strokeWidth={STROKE}
-                  fill="none"
-                />
-              )}
-            </g>
+            <path
+              key={i}
+              d={arcPath(a, b, R)}
+              stroke="var(--color-muted)"
+              strokeOpacity={0.55}
+              strokeWidth={2}
+              strokeDasharray="0.5 7"
+              strokeLinecap="round"
+              fill="none"
+            />
           )
+        })}
+        {/* the henna line up to today, deepening week by week from arc-1 to arc-3 */}
+        {hennaWeeks(todayWeeks).map(([a, b, depth, trimester], w) => (
+          <path
+            key={w}
+            d={arcPath(a, b, R)}
+            // the attribute is the fallback where color-mix() is not supported
+            stroke={ARC_COLOURS[trimester]}
+            style={{
+              stroke: `color-mix(in oklab, ${ARC_COLOURS[2]} ${depth}%, ${ARC_COLOURS[0]})`,
+            }}
+            strokeLinecap={w === 0 ? 'round' : 'butt'}
+            strokeWidth={STROKE}
+            fill="none"
+          />
+        ))}
+        {/* a second fine line inside, like the double stroke of a henna border */}
+        {([0, 1, 2] as const).map((i) => {
+          const [a, b] = arcAngles(i)
+          const end = Math.min(b, angleOf(todayWeeks))
+          return end > a ? (
+            <path
+              key={i}
+              d={arcPath(a, end, R - 13)}
+              stroke={ARC_COLOURS[1]}
+              strokeOpacity={0.6}
+              strokeWidth={1.5}
+              fill="none"
+            />
+          ) : null
+        })}
+        {/* a small dot where each later trimester begins, once the line has reached it */}
+        {([1, 2] as const).map((i) => {
+          const [a] = arcAngles(i)
+          if (angleOf(todayWeeks) < a) return null
+          const [x, y] = pointAt(a - GAP_DEG / 2, R)
+          return <circle key={i} cx={x} cy={y} r={3.5} fill={ARC_COLOURS[2]} />
         })}
         {/* today dot: stays at today while the marker is dragged away */}
         <circle
           cx={tx}
           cy={ty}
           r={5}
-          fill="var(--color-primary)"
+          fill="var(--color-arc-3)"
           stroke="var(--color-surface)"
           strokeWidth={2}
         />

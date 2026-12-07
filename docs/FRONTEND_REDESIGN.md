@@ -243,7 +243,7 @@ Tailwind breakpoints (design system section 15): phone below 640, small tablet 6
 ### 7.2 The ring, in detail
 
 **Geometry**
-- SVG, viewBox 320 by 320, ring radius 140, stroke about 22. Starts at 12 o'clock and runs clockwise.
+- SVG, viewBox 320 by 320, ring radius 140. Starts at 12 o'clock and runs clockwise. **Drawing since DEC-120:** one fine line (stroke 10) up to today that deepens week by week from `--color-arc-1` to `--color-arc-3`, a fine inner line, small dots where trimesters 2 and 3 begin, and a dotted guide for the weeks to come. The colour and stroke bullets below describe the earlier drawing; geometry, marker and text are unchanged.
 - Three arcs separated by 3 degree gaps. Arc lengths are proportional to the weeks in each trimester: 14, 14 and 15 week slots (weeks 0 to 13, 14 to 27, 28 to 42).
 - Colours: `--color-arc-1`, `-2`, `-3`. Elapsed weeks are drawn at full strength; weeks still to come are the same colours at 35 percent opacity (decorative; the text carries the facts).
 - Trimester names appear as text: the headline block states the current trimester ("Second trimester") and the ring has an `aria-label` describing all three. A small legend row ("1st · 2nd · 3rd trimester") sits under the ring on desktop only.

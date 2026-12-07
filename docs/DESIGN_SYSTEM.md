@@ -110,12 +110,12 @@ All text pairs pass AA for normal text (≥ 4.5); the ring arcs are graphics and
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--color-arc-1` | `#907BCC` | `#8073A8` | Trimester 1 (weeks 0–13) |
-| `--color-arc-2` | `#8169C5` | `#9989C8` | Trimester 2 (weeks 14–27) |
-| `--color-arc-3` | `#6B4FBB` | `#B9A6F2` | Trimester 3 (weeks 28–42) |
-| `--color-track` | = `--color-border` | = `--color-border` | Ring base (decorative; the ring is also described in text) |
+| `--color-arc-1` | `#907BCC` | `#8073A8` | Start of the ring line (week 0); fallback stroke for trimester 1 |
+| `--color-arc-2` | `#8169C5` | `#9989C8` | Fine inner line (60%); fallback stroke for trimester 2 |
+| `--color-arc-3` | `#6B4FBB` | `#B9A6F2` | The line at today, the today dot and the trimester dots; fallback stroke for trimester 3 |
+| `--color-track` | = `--color-border` | = `--color-border` | Not used by the ring since DEC-120 |
 
-Tints of the primary only; no new hue. Weeks still to come use the same arc colour at 35% opacity (decorative). The doctor app does not use the ring.
+Tints of the primary only; no new hue. Since DEC-120 the elapsed line is mixed week by week from arc-1 to arc-3 (`color-mix` in oklab; every mix lies between two tones that pass 3:1). Weeks still to come are a dotted guide in `--color-muted` (decorative). The doctor app does not use the ring.
 
 ---
 
@@ -168,7 +168,7 @@ Long forms stay within a readable width on laptops (`max-w-xl` to `max-w-3xl`); 
 
 **Chips (patient Log, FRONTEND_REDESIGN §7.5):** a real checkbox (symptom) or radio (single choice) covering the whole chip invisibly; at least 44 px, pill shape; off: `primary-soft` wash with a 1 px border; on: `primary` fill, `on-primary` text and a check icon; press scales to 0.97 (none with reduced motion); focus ring on the chip.
 
-**Pregnancy ring (patient Home, FRONTEND_REDESIGN §7.2):** SVG 320×320, radius 140, stroke 22; three arcs `--color-arc-1..3` with 3° gaps, weeks to come at 35% opacity; 300 px wide on phones, 340 px on laptops; the drag marker is a 44 px `surface` bubble with a `primary` outline and `text` label; the month image sits on a round disc (`surface`, white in dark mode). Float 4 px / 6 s and a 300 ms month fade, both off with reduced motion.
+**Pregnancy ring (patient Home, FRONTEND_REDESIGN §7.2):** SVG 320×320, radius 140; one fine "henna" line (stroke 10) up to today, deepening from `--color-arc-1` to `--color-arc-3`, with a fine inner line and dots where trimesters 2 and 3 begin; 3° trimester gaps; weeks to come as a dotted guide (DEC-120); 300 px wide on phones, 340 px on laptops; the drag marker is a 44 px `surface` bubble with a `primary` outline and `text` label; the month image sits on a round disc (`surface`, white in dark mode). Float 4 px / 6 s and a 300 ms month fade, both off with reduced motion.
 
 **Calendar (patient, FRONTEND_REDESIGN §7.6, DEC-115):** cells at least 44 px; rows are pregnancy weeks with a "W24" gutter; today = 2 px `primary` outline and bold numeral; markers: `primary` dot = check-in, L1 `triangle-alert` in `urgent`, L2 `circle-alert` in `caution` (a different shape), calendar icon = appointment, flag = milestone (new weeks are in the gutter), dashed `primary` outline = suggested check-up; never faded colours; up to two markers plus "+n". Phone: month list + bottom sheet; laptop: one month + right panel.
 
