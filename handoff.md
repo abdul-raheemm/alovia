@@ -3,48 +3,49 @@
 Read this right after `CLAUDE.md` at the start of every session; replace it at the end of every session (`CLAUDE.md` §1a). Last written: 2026-12-07.
 
 ## Goal
-Build Alovia, a pregnancy research prototype: patient app + doctor app + FastAPI backend, phase by phase (`docs/ROADMAP.md`). Phases 0-5, the frontend redesign, the doctor glass redesign and now the patient phone redesign (Impeccable + Emil skills) are done; the owner is manually testing before Phase 6 (AI drafts).
+Build Alovia, a pregnancy research prototype: patient app + doctor app + FastAPI backend, phase by phase (`docs/ROADMAP.md`). Phases 0-5 and both redesigns are done. This session added app-like interaction polish (cards, notification bell, success feedback, rubber band, 400 ms responses) and a new README; the owner is manually testing before Phase 6 (AI drafts).
 
 ## Where things stand
-- `main` = `38c2bbc`, pushed; 11 patient-redesign commits since `caf4e5e`, all in the owner's name (verified).
-- Patient redesign done: Mehendi ring on the original lavender tokens (DEC-120), "Up next" card (DEC-121), one-handed urgent flow (DEC-122), henna draw-in (DEC-123), polish, mobile-native, break-ui and review-animations fixes (verified by tests and screenshots at 320/375/1280 px, light and dark).
-- Last test runs this session: frontend 93 unit; phone-light + laptop-dark E2E 238 passed, 42 skipped; eslint and tsc clean (verified). The full `bash scripts/check_all.sh` (with backend) was not run this session (assumed still passing; no backend change).
-- Mobile-native fixes (no tap flash, link press dim, status bar follows the in-app theme, overscroll in sheets) are not checked on a real phone (assumed).
-- Patient snapshot baselines were refreshed with `--update-snapshots=all`; the old phone ones were stale but passed inside the 1% tolerance (verified).
-- `.claude/` and `.vscode/` are untracked, not committed (verified).
+- `main` = `16aaaf9`, pushed, same as `origin/main`; all commits in the owner's name, no AI attribution (verified).
+- Done and committed: page cards and source cards (DEC-125), notification bell (DEC-124), success pulse/haptics and jump to the missing field (DEC-126), rubber band in both apps (DEC-127), every tested tap answered within 400 ms (DEC-128), small "Change pregnancy dates" pill, README rewrite with Authors list, flaky shell test fix (verified by tests).
+- Last test runs: frontend 102 unit; eslint, tsc, prettier on source clean; both builds ok; full E2E 256 passed, 43 skipped, 1 flaky failure since fixed (shell test 30/30) (verified). Full `bash scripts/check_all.sh` with backend not run (assumed passing; no backend change).
+- Vibration, rubber band, bell and cards not checked on a real phone (assumed working; tests only).
+- README Authors list has a placeholder "Author Name" first, for the owner to replace (verified).
+- `.claude/`, `.vscode/`, both `tsconfig.tsbuildinfo` files are untracked, not committed (verified).
 
 ## Files involved
-- `frontend/apps/patient-web/src/components/journey/PregnancyRing.tsx` (ring, draw-in, month fade, motion-value marker glide), `JourneyBlocks.tsx` (`UpNextCard`), `components/PatientNav.tsx`, `main.tsx` (theme-color sync), `index.html`.
-- `frontend/apps/patient-web/src/pages/`: `HomePage.tsx`, `UrgentPage.tsx`, `CalendarPage.tsx`, `SimplePages.tsx` (More rows), `DoctorNotesPage.tsx`, `ResultsPage.tsx`, `LogPage.tsx`; `components/symptoms/Advice.tsx`.
-- `frontend/apps/patient-web/src/index.css` (henna keyframes); `frontend/packages/ui/src/styles/base.css` (native controls, tap/press, selection); `packages/ui/src/components/Sheet.tsx`, `Field.tsx`.
-- `frontend/eslint.config.js` (colour-literal rule); `frontend/e2e/home-ring.spec.ts`, `shell.spec.ts`, `worst-case.spec.ts`, `snapshots.spec.ts-snapshots/patient-*`.
-- `DESIGN.md` (learned rules), `CLAUDE.md` §1 step 7, `frontend/apps/patient-web/PRODUCT.md`, `.impeccable/surfaces/src-pages-homepage-tsx.md`, `docs/DECISIONS.md`, `docs/DESIGN_SYSTEM.md`, `docs/FRONTEND_REDESIGN.md`, `docs/tracking/*`.
+- `frontend/apps/patient-web/src/components/LinkCards.tsx` (`PageCard`, `small` option, `SourceCard`), `NotificationBell.tsx`, `PatientShell.tsx`, `journey/JourneyBlocks.tsx`, `journey/EndedHome.tsx`, `journey/NotificationBar.tsx` (only `StatusCards` now).
+- `frontend/apps/patient-web/src/app/useNotifications.ts` (optimistic dismiss/read), `pages/HomePage.tsx`, `pages/LogPage.tsx`, `pages/UrgentPage.tsx`, `components/symptoms/Advice.tsx`, both apps' `main.tsx`.
+- `frontend/apps/doctor-web/src/pages/AdminPage.tsx` (busy buttons).
+- `frontend/packages/ui/src/feedback.ts`, `rubberBand.ts`, `styles/base.css`, `components/Field.tsx`.
+- `frontend/e2e/feedback.spec.ts`, `notifications.spec.ts`, `responsiveness.spec.ts`, `doctor-admin.spec.ts`, `shell.spec.ts`, `motion.spec.ts`, `snapshots.spec.ts-snapshots/patient-home-*`.
+- `README.md`, `docs/DECISIONS.md` (DEC-124 to DEC-128), `docs/tracking/*`.
 
 ## What changed (session ending 2026-12-07)
-- Steps 1-11 of the patient redesign, one commit each: ring (`ede5749`), Up next (`b5f9473`), layout (`3844f69`), urgent flow (`46f4a0b`), Wk label (`becf4cb`), draw-in (`971bace`), polish (`550147d`), mobile-native (`9c32cbb`), break-ui (`fa7cab3`), review-animations (`cc487ae`), learn-taste (`38c2bbc`).
-- Reverted during the session: the first Mehendi palette (orange/maroon), rejected by the owner; the original arc tokens were kept.
-- New tests: status bar follows theme (`shell.spec.ts`), 320 px worst case (`worst-case.spec.ts`), marker glide back to today and no month fade on return (`home-ring.spec.ts`). ERR-088 logged.
+- Commits: `3ea7cb9` cards, `4616a3a` bell, `a10bdcb` pulse/jump/rubber band, `a78975f` 400 ms, `25c3d1f` small dates pill, `7515675` README, `16aaaf9` shell test fix. First four rebased onto two README author commits from GitHub (Afifa, Raheem).
+- "Change pregnancy dates" became a full card, then (owner) a small muted pill.
+- The 400 ms test first timed Playwright's own click work; now it times tap to drawn frame inside the page.
+- Errors logged: ERR-089 to ERR-098.
 
 ## What failed and why
-- FAILED: do not retry. `npm run dev:patient -- --host`: npm keeps `--host`, Vite stays on `::1`. Use `npm run dev -w patient-web -- --host` (and `-w doctor-web`).
+- FAILED: do not retry. `npm run dev:patient -- --host`: Vite stays on `::1`. Use `npm run dev -w patient-web -- --host`.
 - FAILED: do not retry. Writing Windows paths through a shell or Python snippet: the shell tool collapses `\\` (ERR-082). Use the Edit/Write tools.
-- FAILED: do not retry. Running E2E or screenshots while the owner's dev server uses 5173/5174: Playwright reuses it with the real `.env` (ERR-062, ERR-084). Check the ports right before every run.
-- FAILED: do not retry. Hand-written check loops with `set -e` in a `{ }` group (ERR-067). Use `bash scripts/check_all.sh`.
-- FAILED: do not retry. Invoking `/learn-taste` from the agent: only the owner can type it.
-- FAILED: do not retry. Changing the backend launch to `--host 0.0.0.0` from the agent: blocked by the permission check. The owner runs the backend himself for phone/LAN testing.
-- FAILED: do not retry. `getByRole('radio', { name: 'Dark' }).check()` on the theme switch: the real radio is visually hidden and the test times out (ERR-088). Click the visible label text.
-- FAILED: do not retry. Reading a ref during render to decide a class (`react-hooks/refs` lint error). Use `useState(() => …)` with a module-level value, as `PregnancyRing.tsx` does.
+- FAILED: do not retry. Running E2E while the owner's dev server uses 5173/5174 (ERR-062, ERR-084). Check the ports right before every run.
+- FAILED: do not retry. Starting a second Playwright run while one is going: it stops the shared dev servers, 15 failures with `ERR_CONNECTION_REFUSED` (ERR-097).
+- FAILED: do not retry. `--update-snapshots` for a small visual change: inside the 1% tolerance it keeps the old picture (ERR-096). Use `--update-snapshots=all` and open the file.
+- FAILED: do not retry. Haptics in a mount effect: StrictMode vibrates twice (ERR-091). Use the event/request handler.
+- FAILED: do not retry. Committing or pushing without the owner saying so in that turn: blocked by the permission check.
+- FAILED: do not retry. Hand-written check loops with `set -e` in a `{ }` group (ERR-067); `/learn-taste` from the agent; backend `--host 0.0.0.0` from the agent; checking the hidden theme radio (ERR-088); reading a ref during render.
 
 ## Next step
-Owner tests the patient app on a real phone (tap flash, link press, status bar colour when switching theme in More, sheet/Log scrolling) and answers the four open decisions in `docs/tracking/PROGRESS.md`.
+Owner tests on a real Android phone: L0 save vibration and check mark, urgent tick/Submit pulse, rubber band at page edges (both apps), the bell sheet, the page cards and the small dates pill.
 
 ## Decisions
-- DEC-120 to DEC-123 (Mehendi ring, Up next card, one-handed urgent flow, henna draw-in).
-- `DESIGN.md` › Color: redesigns and concepts use only `DESIGN_SYSTEM.md` §3 tokens, never a new palette; ESLint bans colour literals in app and package `.ts`/`.tsx`.
+- DEC-124 bell, DEC-125 cards, DEC-126 feedback (no visual motion on L1, vibration only), DEC-127 rubber band (no pull-to-refresh on Android), DEC-128 400 ms (optimistic only for notifications, never for symptom results).
 - Never add Claude/AI as co-author; commit only in the owner's name, with his approval (`CLAUDE.md` rule 13).
 - Free LLM for Phases 6/7; only synthetic data reaches an LLM until privacy is settled.
-- Open owner items: past appointments length (latest 5 + "Show all"?); drop ", 0 days"; keep the Home card rise; haptics per week instead of per day (§7.2); `docs/illustration_review.md`; doctor sign-off of 189 rule-review rows; doctor-approved texts; legal placeholders; delete `.claude/launch.json` or not.
+- Open owner items: source cards for Calendar and symptom advice; tool-ui licence (`CREDITS.md`); "Earlier" notifications; Back button closing sheets; README author placeholder; past appointments length; ", 0 days"; Home card rise; haptics per week; doctor sign-off of rule-review rows; doctor-approved texts; legal placeholders.
 
 ## Check command
-`bash scripts/check_all.sh` (from the repo root; ports 5173/5174 must be free; Supabase projects awake; about 15 minutes).
-Pass = last line `All checks passed.` (backend 561 tests; frontend 93 unit tests, build, E2E all passed with only the by-design skips).
+`bash scripts/check_all.sh` (from the repo root; ports 5173/5174 free; nothing else running Playwright; Supabase projects awake; about 15 minutes).
+Pass = last line `All checks passed.` (backend 561 tests; frontend 102 unit tests, build, E2E all passed with only the by-design skips).
