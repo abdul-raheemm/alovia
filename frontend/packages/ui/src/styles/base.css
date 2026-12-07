@@ -14,6 +14,17 @@
     line-height: 1.5;
     /* a very long word (a name, an email) breaks instead of widening the page (step 8 harden) */
     overflow-wrap: anywhere;
+    /* native controls (checkbox, radio, date picker, scrollbars) follow the theme (polish) */
+    color-scheme: light;
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary);
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  ::selection {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
   }
   /* §4 Typography (FRONTEND_REDESIGN §5.3: display font on H1, balanced heading lines) */
   h1,

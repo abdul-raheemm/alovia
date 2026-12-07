@@ -93,7 +93,8 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Patient redesign step 4, harden (DEC-122): urgent Submit full width and pinned above the bottom bar, row-sized warning-sign targets, L1 emergency numbers as large tap-to-call buttons — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 5, clarify: "Wk" label names the Calendar week gutter on phones; the other Calendar points (legend, jump to today, sticky month) already existed — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 6, animate (DEC-123): henna line draws in week by week on the first Home load; inner line and dots fade in after; off with reduced motion — Raheem + Claude Code — 2026-12-07
-- [ ] Patient redesign next step: `polish`
+- [x] Patient redesign step 7, polish: More page as full-width list rows with headings outside cards; native checkboxes, radios and date fields follow light/dark; themed text selection and caret — Raheem + Claude Code — 2026-12-07
+- [ ] Patient redesign next: remaining critique fixes, then `/mobile-native`, `/break-ui`, `/review-animations`, `/learn-taste`
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment

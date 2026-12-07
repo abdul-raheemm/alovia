@@ -168,6 +168,10 @@ Long forms stay within a readable width on laptops (`max-w-xl` to `max-w-3xl`); 
 
 **Chips (patient Log, FRONTEND_REDESIGN §7.5):** a real checkbox (symptom) or radio (single choice) covering the whole chip invisibly; at least 44 px, pill shape; off: `primary-soft` wash with a 1 px border; on: `primary` fill, `on-primary` text and a check icon; press scales to 0.97 (none with reduced motion); focus ring on the chip.
 
+**More list (patient):** each More section has its heading outside a card, like the Home sections; the card holds full-width rows (at least 56 px, hairline dividers, a muted chevron) instead of loose underlined links.
+
+**Browser surfaces (both apps):** native controls follow the theme (`color-scheme` light/dark, `accent-color` and caret in `primary`); selected text uses `primary-soft`.
+
 **Pregnancy ring (patient Home, FRONTEND_REDESIGN §7.2):** SVG 320×320, radius 140; one fine "henna" line (stroke 10) up to today, deepening from `--color-arc-1` to `--color-arc-3`, with a fine inner line and dots where trimesters 2 and 3 begin; 3° trimester gaps; weeks to come as a dotted guide (DEC-120); 300 px wide on phones, 340 px on laptops; the drag marker is a 44 px `surface` bubble with a `primary` outline and `text` label; the month image sits on a round disc (`surface`, white in dark mode). Float 4 px / 6 s, a 300 ms month fade and, on the first Home load, the henna line drawing in week by week (DEC-123), all off with reduced motion.
 
 **Calendar (patient, FRONTEND_REDESIGN §7.6, DEC-115):** cells at least 44 px; rows are pregnancy weeks with a "W24" gutter; today = 2 px `primary` outline and bold numeral; markers: `primary` dot = check-in, L1 `triangle-alert` in `urgent`, L2 `circle-alert` in `caution` (a different shape), calendar icon = appointment, flag = milestone (new weeks are in the gutter), dashed `primary` outline = suggested check-up; never faded colours; up to two markers plus "+n". Phone: month list + bottom sheet; laptop: one month + right panel.
