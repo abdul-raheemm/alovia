@@ -43,8 +43,10 @@
   a {
     transition: opacity var(--duration-fast) var(--ease-out-strong);
   }
+  /* the dim answers the press at once; only the release fades back (review-animations) */
   a:active {
     opacity: 0.6;
+    transition-duration: 0ms;
   }
   html[data-theme='dark'] {
     color-scheme: dark;

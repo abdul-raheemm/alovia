@@ -1,5 +1,7 @@
-import { animate, useReducedMotion } from 'motion/react'
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+
+import { cn } from '@alovia/ui'
 
 import { illustrationAlt, illustrationSrc } from '../../app/journey'
 import {
@@ -16,6 +18,8 @@ import {
 const R = 140
 const STROKE = 10
 let lineDrawn = false
+// the month seen on the previous Home, so the image fades only when a new month starts (§7.3)
+let lastMonth: number | null = null
 
 /** One [start angle, end angle, depth %] segment per elapsed week, kept inside its trimester arc
  * (never across a gap). Depth runs 0 (week 0) to 100 (today), so the line deepens towards today. */
@@ -59,27 +63,29 @@ export function PregnancyRing({
   useEffect(() => {
     lineDrawn = true
   }, [])
+  const [monthBefore] = useState(() => lastMonth)
+  useEffect(() => {
+    lastMonth = month
+  }, [month])
+  const fadeMonth = monthBefore !== null && monthBefore !== month
   const svg = useRef<SVGSVGElement>(null)
   const marker = useRef<SVGGElement>(null)
   const [dragging, setDragging] = useState(false)
   const reduceMotion = useReducedMotion()
   // §5.4: when the marker moves without a drag ("Back to today") it glides on a short spring;
-  // the text above changes at once (§11 rule 10). No spring with reduced motion.
-  const [shownDay, setShownDay] = useState(previewDay)
-  const shown = useRef(previewDay)
+  // the text above changes at once (§11 rule 10). No spring with reduced motion. The glide moves
+  // only the marker (a motion value), so the rest of the ring is not redrawn on every frame.
+  const shownDay = useMotionValue(previewDay)
   useEffect(() => {
-    if (dragging || reduceMotion) return
-    const glide = animate(shown.current, previewDay, {
-      type: 'spring',
-      stiffness: 400,
-      damping: 40,
-      onUpdate: (v) => {
-        shown.current = v
-        setShownDay(v)
-      },
-    })
+    if (dragging || reduceMotion) {
+      shownDay.set(previewDay)
+      return
+    }
+    const glide = animate(shownDay, previewDay, { type: 'spring', stiffness: 400, damping: 40 })
     return () => glide.stop()
-  }, [previewDay, dragging, reduceMotion])
+  }, [previewDay, dragging, reduceMotion, shownDay])
+  const mx = useTransform(shownDay, (d) => pointAt(angleOf(d / 7), R)[0])
+  const my = useTransform(shownDay, (d) => pointAt(angleOf(d / 7), R)[1])
   // Phone browsers ignore `touch-action` on SVG shapes, so a touch on the marker would scroll the
   // page and cancel the drag. A non-passive touchstart (React's are passive) stops that scroll.
   useEffect(() => {
@@ -89,7 +95,6 @@ export function PregnancyRing({
     g.addEventListener('touchstart', stop, { passive: false })
     return () => g.removeEventListener('touchstart', stop)
   }, [])
-  const t = (dragging || reduceMotion ? previewDay : shownDay) / 7
 
   function dayFor(e: PointerEvent) {
     const box = svg.current?.getBoundingClientRect()
@@ -104,8 +109,7 @@ export function PregnancyRing({
     )
   }
   function release() {
-    shown.current = previewDay // the marker stays where the finger let go
-    setShownDay(previewDay)
+    shownDay.set(previewDay) // the marker stays where the finger let go
     setDragging(false)
   }
   function move(e: PointerEvent) {
@@ -118,7 +122,6 @@ export function PregnancyRing({
   }
 
   const todayWeeks = Math.min(today, MAX_DAY) / 7
-  const [mx, my] = pointAt(angleOf(t), R)
   const [tx, ty] = pointAt(angleOf(todayWeeks), R)
   return (
     <div
@@ -222,26 +225,24 @@ export function PregnancyRing({
           className="cursor-grab touch-none active:cursor-grabbing"
         >
           {/* 44 px bubble; surface + text tokens (a checked pair in both themes) */}
-          <circle
-            cx={mx}
-            cy={my}
-            r={23}
-            fill="var(--color-surface)"
-            stroke="var(--color-primary)"
-            strokeWidth={2}
-          />
-          <text
-            x={mx}
-            y={my}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={14}
-            fontWeight={700}
-            fill="var(--color-text)"
-            className="pointer-events-none select-none tabular-nums"
-          >
-            Wk {Math.floor(previewDay / 7)}
-          </text>
+          <motion.g style={{ x: mx, y: my }}>
+            <circle
+              r={23}
+              fill="var(--color-surface)"
+              stroke="var(--color-primary)"
+              strokeWidth={2}
+            />
+            <text
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize={14}
+              fontWeight={700}
+              fill="var(--color-text)"
+              className="pointer-events-none select-none tabular-nums"
+            >
+              Wk {Math.floor(previewDay / 7)}
+            </text>
+          </motion.g>
         </g>
       </svg>
       {/* centre: today's month image on a disc (white in dark mode too: the artwork has a white
@@ -249,7 +250,10 @@ export function PregnancyRing({
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
         <div
           key={month}
-          className="ring-fade aspect-square w-[47%] overflow-hidden rounded-full bg-surface dark:bg-white"
+          className={cn(
+            fadeMonth && 'ring-fade',
+            'aspect-square w-[47%] overflow-hidden rounded-full bg-surface dark:bg-white',
+          )}
         >
           <img
             src={illustrationSrc(month)}

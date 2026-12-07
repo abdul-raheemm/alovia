@@ -284,3 +284,34 @@ test('month image: each month boundary week shows that month (served month map)'
     }
   }
 })
+
+test('"Back to today" glides the marker back onto today', async ({ page }) => {
+  await openHome(page)
+  const [x, y] = await ringPoint(page, 30)
+  await page.locator('[data-ring-marker] circle').hover()
+  await page.mouse.down()
+  await page.mouse.move(x, y, { steps: 10 })
+  await page.mouse.up()
+  await expect(page.locator('[data-ring-marker]')).toHaveText('Wk 30')
+  await page.getByRole('button', { name: 'Back to today' }).click()
+  const [tx, ty] = await ringPoint(page, 24 + 3 / 7)
+  // the spring settles within a second; the bubble's centre ends on today's point
+  await expect
+    .poll(async () => {
+      const b = await page.locator('[data-ring-marker] circle').boundingBox()
+      return b ? Math.hypot(b.x + b.width / 2 - tx, b.y + b.height / 2 - ty) : Infinity
+    })
+    .toBeLessThan(3)
+})
+
+test('the month image fades only when a new month starts, not on every Home visit', async ({
+  page,
+}) => {
+  await openHome(page)
+  const disc = page.locator('div:has(> img.ring-float)')
+  await expect(disc).not.toHaveClass(/ring-fade/)
+  await page.getByRole('link', { name: 'Calendar' }).first().click()
+  await page.getByRole('link', { name: 'Home' }).first().click()
+  await expect(page.getByText('Month 6 · now')).toBeVisible()
+  await expect(disc).not.toHaveClass(/ring-fade/)
+})
