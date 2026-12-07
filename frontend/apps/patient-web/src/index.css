@@ -94,6 +94,27 @@
   }
 }
 
+/* DEC-123: the henna line draws itself in, one week after another (16 ms apart, 40 ms each, so
+   28 weeks take about half a second), on the first Home of a page load; the inner line and the
+   trimester dots then settle in. Content is fully drawn without the animation. Off with reduced
+   motion. */
+@keyframes henna-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .henna-draw path {
+    stroke-dasharray: 1;
+    animation: henna-draw 40ms linear both;
+    animation-delay: calc(var(--i) * 16ms);
+  }
+  .henna-after {
+    animation: alovia-fade-in var(--duration-base) var(--ease-out-strong) both;
+    animation-delay: calc(var(--n) * 16ms);
+  }
+}
+
 /* Page transitions (step 7, owner 2026-11-22): a short cross-fade between the patient tabs only.
    Off with reduced motion. */
 ::view-transition-old(root),

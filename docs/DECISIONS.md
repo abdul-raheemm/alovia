@@ -128,6 +128,14 @@ Record every important decision here so it is not re-decided. Module-level decis
 | DEC-121 | 2026-12-07 | Patient redesign step 2 (`/impeccable distill`, Home): the quick log card, the next appointment card and the genetic check status card become one "Up next" card (rows: "Log a symptom" with "Logged today"; "Next appointment" only when one is upcoming; "Genetic check: …" only when she has an assessment; the log row is hidden while a week is previewed, and with no rows the card is not shown). The size line's "typical, not yours" note and its source share one muted line (texts unchanged). The Learn card's "Learn" label (D15) moves from above the heading to the start of the source line. Replaces FRONTEND_REDESIGN §7.1 rows 7, 10 and the genetic part of 11 | Owner: critique priority "Home hierarchy", approved running the Impeccable steps in order (2026-12-07) | Accepted |
 | DEC-122 | 2026-12-07 | Patient redesign step 4 (`/impeccable harden`, urgent flow, one-handed use): on phones the urgent Submit is full width, 56 px high and pinned just above the bottom bar (in the page flow on laptops); warning signs are rows split by hairlines, and a checkbox's whole row (label included, shared `CheckboxField`) toggles it; on the L1 advice each official emergency number is a full-width tap-to-call button (numbers and source unchanged, still bundled); "I understand"/"Done" is full width on phones. Headings stay in the sans font (safety text rule). No text changed | Owner: critique P1 "urgent flow not built for one hand", approved running the Impeccable steps in order (2026-12-07) | Accepted |
 
+## DEC-123 — Henna line draws itself in on the first Home load
+Date: 2026-12-07   Status: Accepted
+Context: `/impeccable animate` on patient Home. The ring appeared all at once; the Mehendi line (DEC-120) reads as drawn by hand, so a short draw-in fits it.
+Decision: on the first Home load of a visit, each elapsed week's segment draws in turn (40 ms each, 16 ms apart, so week 24 takes about 0.4 s); the inner line and trimester dots fade in after the last segment. It runs once per page load (later Home visits show the ring at once), is off with reduced motion, and the ring is fully drawn without the animation.
+Alternatives: no animation; one sweep of the whole arc (does not follow the per-week colour steps); running on every Home visit (repetitive).
+Reason: one quiet moment that matches the henna idea, short enough not to delay reading the week.
+Consequences: animates `stroke-dashoffset`, an exception to the transform/opacity rule in DESIGN_SYSTEM §14; acceptable because it is a short, one-time SVG draw of 25-40 small paths. No new dependency.
+
 ## Template for new entries
 
 ```
