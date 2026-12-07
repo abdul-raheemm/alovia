@@ -221,8 +221,8 @@ Tailwind breakpoints (design system section 15): phone below 640, small tablet 6
 
 | # | Block | Notes |
 |---|---|---|
-| 1 | Top bar | Logo mark left, urgent button right (always visible, 44 px high, urgent variant, text "Urgent" with icon on phone and the full label on desktop). Height 56 px |
-| 2 | Notification bar | Only when there is something to show. Loaded together with Home data so it never pushes the ring after first paint (section 11) |
+| 1 | Top bar | Logo mark left, notification bell (DEC-124) and urgent button right (always visible, 44 px high, urgent variant, text "Urgent" with icon on phone and the full label on desktop). Height 56 px |
+| 2 | ~~Notification bar~~ | Replaced by the header notification bell (DEC-124, 2026-12-07) |
 | 3 | **Ring with baby image in the centre** | About 300 px wide at 375 (full width minus 32 px margins, max 340 px). Details in 7.2 |
 | 4 | Headline block | "N weeks, D days pregnant" in the display font, then "X days to go · Due date" and the word "estimate" when `due_date_source = lmp_estimate` (Journey 4.3, 6.1) |
 | 5 | Preview chip | Only while scrubbing: "Viewing week 30 · Back to today" |
@@ -311,7 +311,7 @@ Tailwind breakpoints (design system section 15): phone below 640, small tablet 6
 
 **Urgent button:** top right on every screen (phone and desktop). When the backend cannot be reached it keeps the Phase 3 behaviour (DEC-060): the warning-sign list stays usable, any warning sign shows the L1 advice at once, and the check-in is kept to send later **[OWNER 2026-11-21, DEC-109]**.
 
-**Notification bar:** in-app only (no push in v1). Types are those in Journey section 10. Dismissible. See the no-layout-shift rule in section 11.
+**Notifications** (header bell since DEC-124): in-app only (no push in v1). Types are those in Journey section 10. Dismissible. See the no-layout-shift rule in section 11.
 
 ### 7.5 Log symptoms (Module 7)
 

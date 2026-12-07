@@ -40,7 +40,7 @@ test('motion allowed: Home cards rise in once; the Log sheet slides in', async (
   expect(await style(page, '.home-rise > *', 'animation-name')).toBe('alovia-rise')
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Log' }).click()
   await expect(page.getByRole('dialog', { name: 'Log symptoms' })).toBeVisible()
-  expect(await style(page, 'dialog[data-sheet]', 'transition-duration')).toBe('0.3s')
+  expect(await style(page, 'dialog[data-sheet][open]', 'transition-duration')).toBe('0.3s')
   // back to Home in the same visit: no second entrance
   await page.getByRole('button', { name: 'Close' }).click()
   await expect(page.locator('.home-rise')).toHaveCount(0)
@@ -54,7 +54,7 @@ test('reduced motion: no entrance, no sheet movement, no float', async ({ page }
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Log' }).click()
   await expect(page.getByRole('dialog', { name: 'Log symptoms' })).toBeVisible()
   // the design system's reduced-motion rule makes every transition 0.01 ms: effectively instant
-  expect(parseFloat(await style(page, 'dialog[data-sheet]', 'transition-duration'))).toBeLessThan(
-    0.001,
-  )
+  expect(
+    parseFloat(await style(page, 'dialog[data-sheet][open]', 'transition-duration')),
+  ).toBeLessThan(0.001)
 })

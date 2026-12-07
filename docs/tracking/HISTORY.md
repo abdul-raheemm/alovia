@@ -1023,4 +1023,8 @@ Done:
 - New `frontend/apps/patient-web/src/components/LinkCards.tsx`: `PageCard` (icon tile, same label, chevron, 56 px, press scale) and `SourceCard` (publisher or domain, title, external-link icon, new tab; only http(s) links). Used in `JourneyBlocks.tsx` (stage "Read more", symptom history, calendar, content-card sources) and `EndedHome.tsx` (records, helpline source). No new dependency; no popover, no third-party favicon service.
 - Errors: ERR-089.
 Checks: `npm test` 97 passed; eslint, tsc, prettier clean; patient-web build ok; patient E2E (journey, journey-home, symptoms, pregnancy-end, responsive, quality, worst-case, snapshots, home-ring) phone-light + laptop-dark 105 passed, 29 skipped.
-Next step: notification bell with a notification sheet (owner chose the Illos layout).
+- Committed as `399bf63` after owner approval ("Approve, do the bell").
+- Notification bell (DEC-124, layout after the Illos notifications popover on 21st.dev): new `components/NotificationBell.tsx` in the header (`PatientShell.tsx`) with the unread count; opens the shared `Sheet` (phones: bottom sheet up to 85dvh; laptops: side panel) with icon, wording, time and dismiss per item, "Mark all read" on its own row (beside the title it wrapped "Notifications" at 375 px), "You're all caught up." when empty. Home bar removed from `HomePage.tsx` and `EndedHome.tsx`; `StatusCards` kept. Docs: Journey D11/§4.2, API, UX_FLOWS, DESIGN_SYSTEM, FRONTEND_REDESIGN §7.1, DEC-124 and DEC-125.
+- Tests: `notifications.spec.ts` now drives the bell (badge count, tap opens target and marks read, dismiss, mark all read, empty state); `motion.spec.ts` sheet checks now target the open sheet (`dialog[data-sheet][open]`), since the closed bell sheet is first in the page (ERR-090).
+- Errors: ERR-089, ERR-090.
+Next step: owner checks the bell and cards on a real phone.

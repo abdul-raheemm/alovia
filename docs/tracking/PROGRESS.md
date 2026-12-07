@@ -103,6 +103,8 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [ ] Owner decisions from `/break-ui`: shorten the past appointments list (latest 5 + "Show all")? drop ", 0 days" in "1 week, 0 days pregnant" (Journey §4.3 wording)?
 - [x] Tappable cards: page cards replace the lone links (Open the calendar, Read more about month N, Your symptom history, ended-Home records); source links become citation cards (layout from tool-ui "Citation", 21st.dev) — Raheem + Claude Code — 2026-12-07
 - [ ] Source cards for the Calendar suggested-appointment source and symptom advice sources (owner to decide)
+- [x] Notification bell (DEC-124): header bell with unread count on every patient screen opens a sheet (bottom sheet on phones, side panel on laptops) with unread notifications, dismiss, "Mark all read", empty state; Home notification bar removed; Journey D11/§4.2 updated — Raheem + Claude Code — 2026-12-07
+- [ ] Decide later: "Earlier" (read) notifications in the bell (needs the API to return read ones); phone Back button closing sheets
 - [ ] Confirm the tool-ui licence for the Citation layout (`CREDITS.md`)
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 

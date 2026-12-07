@@ -939,3 +939,13 @@ Fix: `afterEach(cleanup)` in the test file.
 Verified by: `npm test` → 97 passed.
 Prevention: a test file with more than one render adds `afterEach(cleanup)`.
 Category: test
+
+### ERR-090 — 2026-12-07 — Motion test read the wrong sheet after the bell was added
+Who: Claude Code
+Phase / task: notification bell (DEC-124)
+What happened: `motion.spec.ts` "Log sheet slides in" expected `transition-duration` 0.3s and got 0s on phone-light and laptop-dark.
+Cause: the test read the first `dialog[data-sheet]` in the page; the bell's closed sheet in the header now comes before the Log sheet.
+Fix: both motion tests read `dialog[data-sheet][open]` (the open sheet), which is what they meant to measure.
+Verified by: motion, notifications, shell, quality, worst-case E2E on phone-light + laptop-dark → 34 passed, 6 skipped.
+Prevention: E2E selectors for sheets target the open one.
+Category: test

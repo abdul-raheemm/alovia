@@ -31,6 +31,9 @@ Windows, PowerShell, `py` launcher. Backend uses a Python 3.14 virtual environme
 
 ## Current state
 
+### Patient app: tappable cards and notification bell (2026-12-07, DEC-124, DEC-125)
+- Lone links are page cards, sources are citation cards (`components/LinkCards.tsx`); the Home notification bar became a header bell with a sheet (`components/NotificationBell.tsx`). Open: check both on a real phone; source cards for Calendar and symptom advice; "Earlier" notifications; tool-ui licence in CREDITS.
+
 ### Patient app redesign — done (2026-12-07, DEC-120 to DEC-123)
 - Impeccable critique (26/40) → "Mehendi" ring on the original palette (DEC-120), one "Up next" card (DEC-121), Home rhythm, one-handed urgent flow (DEC-122), Calendar "Wk" label, henna draw-in (DEC-123), polish (More rows, themed native controls), mobile-native (tap, press, overscroll, status bar), break-ui (320 px fixes + worst-case E2E), review-animations (month fade only on a new month, lighter marker glide), learn-taste (palette rule in `DESIGN.md`, colour-literal lint rule). One commit each, all on `main`.
 - Open: check the mobile-native items on a real phone; owner decisions listed in PROGRESS (past appointments length, "0 days" wording, Home card rise, haptics per week).

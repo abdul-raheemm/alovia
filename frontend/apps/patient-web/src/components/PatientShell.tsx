@@ -2,6 +2,7 @@ import { cn, Logo } from '@alovia/ui'
 import { Outlet, useLocation } from 'react-router'
 
 import { useJourneyHome } from '../app/useJourneyHome'
+import { NotificationBell } from './NotificationBell'
 import { BottomNav, SideNav } from './PatientNav'
 import { UrgentButton } from './UrgentButton'
 
@@ -12,8 +13,8 @@ const FALLBACK_NAV = [
   { key: 'more', label: 'More' },
 ]
 
-/** Signed-in patient layout: bottom bar on phones, side bar on laptops, urgent button pinned
- * top-right on every screen. The notification bar is on the home screen (Journey §4.2). */
+/** Signed-in patient layout: bottom bar on phones, side bar on laptops, notification bell and
+ * urgent button pinned top-right on every screen (Journey §4.2, owner 2026-12-07). */
 export function PatientShell() {
   const home = useJourneyHome()
   const items = home.data?.nav_items ?? FALLBACK_NAV
@@ -31,7 +32,10 @@ export function PatientShell() {
           <span className="lg:invisible">
             <Logo />
           </span>
-          <UrgentButton />
+          <span className="flex items-center gap-1">
+            <NotificationBell />
+            <UrgentButton />
+          </span>
         </header>
         <main id="main" className={cn('mx-auto p-4', wide ? 'max-w-[1200px] lg:p-6' : 'max-w-3xl')}>
           <Outlet />

@@ -17,7 +17,7 @@ import {
   WeekStrip,
   WeeklySummary,
 } from '../components/journey/JourneyBlocks'
-import { NotificationBar, StatusCards } from '../components/journey/NotificationBar'
+import { StatusCards } from '../components/journey/NotificationBar'
 import { PregnancyRing } from '../components/journey/PregnancyRing'
 
 type Pregnancy = NonNullable<JourneyHome['pregnancy']>
@@ -55,7 +55,6 @@ export function HomePage() {
   return (
     <section className="flex flex-col gap-6">
       <h1 className="sr-only">Home</h1>
-      <NotificationBar />
       {data.notices.map((key) => (
         <Notice key={key}>{messageText(data.messages, key)}</Notice>
       ))}

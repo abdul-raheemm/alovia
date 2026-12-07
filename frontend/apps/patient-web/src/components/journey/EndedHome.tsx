@@ -8,7 +8,6 @@ import { messageText } from '../../app/journey'
 import { PageCard, SourceCard } from '../LinkCards'
 import { api } from '../../app/services'
 import { HOME_KEY } from '../../app/useJourneyHome'
-import { NotificationBar } from './NotificationBar'
 
 /** Home after a pregnancy has ended (Journey §11.3-11.6): a quiet page, no baby imagery and
  * no animation. Loss / not specified: support and safety messages (§11.4); birth: the short
@@ -19,7 +18,6 @@ export function EndedHome({ data }: { data: JourneyHome }) {
   return (
     <section className="flex flex-col gap-6">
       <h1 className="sr-only">Home</h1>
-      <NotificationBar />
       {ended && (
         <Card className="flex flex-col gap-3">
           <p>

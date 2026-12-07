@@ -39,7 +39,7 @@ Linking happens automatically from the invite link. A signed-in patient is alway
 - **Skip** allowed: home shows the onboarding card only.
 
 ### Flow P4 — Home (Journey spec §4.3)
-Header (weeks + days, due date, "estimate" label) → urgent button → baby card → this stage → quick log → weekly summary → next appointment → status cards. Notification bar at top; nav bar at bottom (phone) / side (laptop).
+Header (weeks + days, due date, "estimate" label) → urgent button → baby card → this stage → quick log → weekly summary → next appointment → status cards. Notification bell in the header (DEC-124); nav bar at bottom (phone) / side (laptop).
 
 ### Flow P5 — Log a symptom (Symptom spec §4)
 1. Log symptoms → Warning signs group (top) + Everyday symptoms.

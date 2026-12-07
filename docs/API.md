@@ -71,7 +71,7 @@ Error:
 | GET | `/patient/journey/calendar?from=&to=` | Calendar markers |
 | GET, POST | `/patient/appointments` | List / create own |
 | PUT, DELETE | `/patient/appointments/{id}` | Edit / delete own (patient-created only) |
-| GET | `/patient/notifications` | Notification bar |
+| GET | `/patient/notifications` | Notification bell (DEC-124) |
 | POST | `/patient/notifications/{id}/read` · `/dismiss` | |
 | GET | `/patient/doctor-notes` | Shared notes |
 | POST | `/patient/pregnancy-end` · `/patient/pregnancy-end/undo` | Journey §11 |

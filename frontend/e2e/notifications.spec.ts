@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { expectNoA11yViolations, journeyHome, MONTHS, PATIENT, signInAsPatient } from './helpers'
 
-// Journey spec §4.2 notification bar and §10.3 doctor notes. Fake test wording only.
+// Journey spec §4.2 notifications (header bell, owner 2026-12-07) and §10.3 doctor notes. Fake test wording only.
 
 const ACTIVE_HOME = journeyHome({
   state: 'active',
@@ -33,7 +33,7 @@ async function home(page: Page) {
   )
 }
 
-test('notification bar: tap opens the target and marks it read; dismiss removes it', async ({
+test('notification bell: badge count; tap opens the target and marks it read; dismiss removes it', async ({
   page,
 }) => {
   await home(page)
@@ -63,29 +63,65 @@ test('notification bar: tap opens the target and marks it read; dismiss removes 
   )
   await page.goto(`${PATIENT}/home`)
 
-  const bar = page.getByRole('region', { name: 'Notifications' })
-  await expect(bar.getByRole('link')).toHaveCount(2)
-  await expect(bar.getByRole('link', { name: 'Week 28 has started' })).toBeVisible()
-  // a new doctor note is a Home status card, not a bar item (DEC-112, step 4 plan)
-  const noteCard = page.getByRole('link', { name: 'Your doctor shared a note with you' })
-  await expect(noteCard).toHaveCount(1)
-  await expect(bar.getByRole('link', { name: 'Your doctor shared a note with you' })).toHaveCount(0)
+  // the Home bar is gone (owner 2026-12-07); a new doctor note is still a Home status card
+  await expect(page.getByRole('region', { name: 'Notifications' })).toHaveCount(0)
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'Your doctor shared a note with you' }),
+  ).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Notifications, 3 unread' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Notifications' })
+  await expect(sheet.getByRole('link')).toHaveCount(3)
+  await expect(sheet.getByText('3 new')).toBeVisible()
   await expectNoA11yViolations(page)
 
-  await bar.getByRole('button', { name: 'Dismiss: Week 28 has started' }).click()
-  await expect(bar.getByRole('link')).toHaveCount(1)
+  await sheet.getByRole('button', { name: 'Dismiss: Week 28 has started' }).click()
+  await expect(sheet.getByRole('link')).toHaveCount(2)
   expect(posted).toContain('n-week/dismiss')
 
-  await bar.getByRole('link', { name: 'Month 7 has started' }).click()
+  await sheet.getByRole('link', { name: /Month 7 has started/ }).click()
   await expect(page).toHaveURL(`${PATIENT}/months/7`)
+  await expect(sheet).toBeHidden()
   await expect.poll(() => posted).toContain('n-month/read')
+  await expect(page.getByRole('button', { name: 'Notifications, 1 unread' })).toBeVisible()
 })
 
-test('no notifications: the bar is not shown', async ({ page }) => {
+test('notification bell: mark all read empties the list', async ({ page }) => {
   await home(page)
+  let items = [note('a', 'new_week', '28'), note('b', 'new_month', '7')]
+  const posted: string[] = []
+  await page.route('**/api/v1/patient/notifications', (route) =>
+    route.fulfill({ json: { data: items, error: null } }),
+  )
+  await page.route('**/api/v1/patient/notifications/*/*', (route) => {
+    const [, id, action] =
+      new URL(route.request().url()).pathname.match(/notifications\/(.+)\/(.+)$/) ?? []
+    posted.push(`${id}/${action}`)
+    items = items.filter((n) => n.id !== id)
+    return route.fulfill({ json: { data: null, error: null } })
+  })
+  await page.goto(`${PATIENT}/home`)
+  await page.getByRole('button', { name: 'Notifications, 2 unread' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Notifications' })
+  await sheet.getByRole('button', { name: 'Mark all read' }).click()
+  await expect(sheet.getByText("You're all caught up.")).toBeVisible()
+  expect(posted.sort()).toEqual(['a/read', 'b/read'])
+  await sheet.getByRole('button', { name: 'Close' }).click()
+  await expect(sheet).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Notifications', exact: true })).toBeVisible()
+})
+
+test('no notifications: no badge, and the sheet says all caught up', async ({ page }) => {
+  await home(page)
+  await page.route('**/api/v1/patient/notifications', (route) =>
+    route.fulfill({ json: { data: [], error: null } }),
+  )
   await page.goto(`${PATIENT}/home`)
   await expect(page.getByRole('heading', { name: '28 weeks, 1 day pregnant' })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Notifications' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Notifications', exact: true }).click()
+  await expect(
+    page.getByRole('dialog', { name: 'Notifications' }).getByText("You're all caught up."),
+  ).toBeVisible()
 })
 
 test('doctor notes: shared notes newest first, read-only; empty state', async ({ page }) => {

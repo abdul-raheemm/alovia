@@ -35,7 +35,7 @@ The Pregnancy Journey is the **home screen of the patient app**. It is the first
 - Shows 9 month cards with detail views.
 - Shows a pregnancy calendar: milestones, appointments and symptom days.
 - Embeds Symptom Tracking (Module 7): quick log, urgent button, symptom days on the calendar.
-- Shows in-app notifications in a notification bar, and a nav bar to all patient features.
+- Shows in-app notifications behind a notification bell in the header (DEC-124), and a nav bar to all patient features.
 - Handles the end of a pregnancy (birth or loss) gently and safely.
 
 ### 1.3 What it never does
@@ -64,7 +64,7 @@ The Pregnancy Journey is the **home screen of the patient app**. It is the first
 | **content provider** | The code component that supplies content items (section 8). |
 | **prototype content** | Small test content from web-searched trusted sources, used until the knowledge base is ready (section 8.3). |
 | **size reference** | A table row giving a typical size for a week, with its source, and the comparison object shown. |
-| **notification** | An in-app message shown in the notification bar. |
+| **notification** | An in-app message listed under the notification bell. |
 
 ---
 
@@ -82,7 +82,7 @@ The Pregnancy Journey is the **home screen of the patient app**. It is the first
 | D8 | Rewiring | Content is read through a content provider interface; switching from prototype to knowledge base is a config change (`content_source`) | 2026-11-16 |
 | D9 | Content sources (knowledge base additions) | womenshealth.gov (public domain); WHO fetal growth charts as size data only. OpenStax removed 2026-11-18 (owner, DEC-051: its licence is CC BY-NC-SA, not allowed) | 2026-11-16 |
 | D10 | Pregnancy end | Included in v1, with a compassionate, safe flow (section 11) | 2026-11-16 |
-| D11 | Notifications | In-app notification bar only | 2026-11-16 |
+| D11 | Notifications | In-app only: a notification bell in the header opens the list of unread notifications (DEC-124; was a Home notification bar) | 2026-12-07 |
 | D12 | Navigation | A nav bar to Home, Calendar, Log symptoms, Appointments, Doctor notes and More; items are configurable so new features can be added | 2026-11-16 |
 | D13 | Dates | Due date stored, GA derived (DRD). Clinician-confirmed or ultrasound dating takes precedence over an LMP estimate. LMP estimates are labelled as estimates. | 2026-10-11 |
 | D14 | Symptom tracking | Embedded in the Journey (quick log, urgent button, calendar dots, weekly summary). Rules unchanged from the Module 7 spec. | 2026-11-16 |
@@ -105,8 +105,8 @@ Bottom nav bar (mobile) or side bar (desktop). Items come from `config.yaml` (`n
 | Doctor notes | Notes the doctor has shared (section 10.3). *Since DEC-112 (2026-11-21) under More, not in the bar; the bar shows Home, Calendar, Log, Visits (Appointments), More.* |
 | More | Genetic risk (Module 3), My results (fetal/maternal), Pregnancy dates, "My pregnancy has ended", Credits, Settings; Knowledge assistant only when `assistant_enabled = true` |
 
-### 4.2 Notification bar
-A small bar at the top of the home screen with unread notifications (section 10). Tapping one opens its target. Notifications can be dismissed.
+### 4.2 Notification bell (DEC-124; replaced the Home notification bar on 2026-12-07)
+A bell in the header of every signed-in screen, with the number of unread notifications (section 10). Tapping it opens a sheet (bottom sheet on phones, side panel on laptops) listing the unread notifications, newest first, each with its time. Tapping one opens its target and marks it read. Each can be dismissed; "Mark all read" marks every one read. With none: "You're all caught up." Unread `doctor_note` and `result_available` notifications also stay as Home status cards (DEC-114).
 
 ### 4.3 Home screen (top to bottom)
 
@@ -496,7 +496,7 @@ journey_module/
 | GET | `/journey/months/{month}` | Month detail content |
 | GET | `/journey/calendar?from=&to=` | Markers for a date range |
 | GET/POST/PUT/DELETE | `/journey/appointments` | Appointments |
-| GET | `/journey/notifications` and POST `/journey/notifications/{id}/read` | Notification bar |
+| GET | `/journey/notifications` and POST `/journey/notifications/{id}/read` | Notification bell |
 | GET | `/journey/doctor-notes` | Shared doctor notes |
 | POST | `/journey/pregnancy-end` and POST `/journey/pregnancy-end/undo` | Section 11 |
 

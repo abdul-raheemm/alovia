@@ -136,6 +136,22 @@ Alternatives: no animation; one sweep of the whole arc (does not follow the per-
 Reason: one quiet moment that matches the henna idea, short enough not to delay reading the week.
 Consequences: animates `stroke-dashoffset`, an exception to the transform/opacity rule in DESIGN_SYSTEM §14; acceptable because it is a short, one-time SVG draw of 25-40 small paths. No new dependency.
 
+## DEC-124 — Notification bell replaces the Home notification bar
+Date: 2026-12-07   Status: Accepted
+Context: the owner wanted the patient app to feel like a phone app; the Home bar ("Week 35 has started") looked like a web banner. He searched 21st.dev with the agent and chose the Illos notifications popover layout.
+Decision: a bell in the header of every signed-in patient screen shows the unread count (9+ above nine) and opens the existing `Sheet` (bottom sheet up to 85% of the screen on phones, side panel on laptops) with the unread notifications, newest first: type icon, the existing wording, the time, a dismiss button; "Mark all read" when there is more than one; "You're all caught up." when empty. Tapping one opens its target, marks it read and closes the sheet. The Home bar is removed; `doctor_note` and `result_available` also stay as Home status cards (DEC-114). Journey D11 and §4.2 changed.
+Alternatives: keep the bar; a popover on laptops (the house `Sheet` was reused instead); an "Earlier" (read) section (needs the API to return read notifications; not built); the Illos illustration (43 KB, separate licence; left out).
+Reason: one familiar place for notifications on every screen, reached with the thumb; no new dependency and no API change.
+Consequences: `GET /patient/notifications` now runs on every signed-in screen, not only Home (it creates due notifications, §10.2, which is still "when she opens the app"). The phone Back button does not close the sheet (no sheet in the app does yet).
+
+## DEC-125 — Tappable page cards and source citation cards
+Date: 2026-12-07   Status: Accepted
+Context: lone underlined links (Open the calendar, Read more about month N, Your symptom history, the ended-Home records, "Source: …") looked like a website.
+Decision: in-app links that stand alone become full-width page cards (icon tile, unchanged label, chevron, 56 px, press scale); educational and helpline sources become citation cards (publisher or domain, title, external-link icon, new tab; only http(s) links), layout after tool-ui "Citation" on 21st.dev. Labels unchanged; the "Learn" label stays (D15).
+Alternatives: inline icon rows; Citation's hover popover and favicon service (left out: needs a new package, and sends every source address to Google).
+Reason: owner's choice on 2026-12-07.
+Consequences: the Calendar suggested-appointment source and symptom-advice sources still use text links (owner to decide).
+
 ## Template for new entries
 
 ```
