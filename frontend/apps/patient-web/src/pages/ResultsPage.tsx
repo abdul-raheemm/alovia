@@ -44,8 +44,8 @@ export function ResultsPage() {
                 <p>{r.template_text ?? PENDING_TEXT}</p>
                 {r.doctor_message && (
                   <div className="flex flex-col gap-1 rounded-md bg-primary-soft p-3">
-                    <p className="flex items-center gap-2 font-semibold text-primary">
-                      <Stethoscope aria-hidden="true" className="size-4" />
+                    <p className="flex items-start gap-2 font-semibold text-primary">
+                      <Stethoscope aria-hidden="true" className="mt-1 size-4 shrink-0" />
                       {r.doctor_name ? `Message from ${r.doctor_name}` : 'Message from your doctor'}
                     </p>
                     <p className="whitespace-pre-line">{r.doctor_message}</p>

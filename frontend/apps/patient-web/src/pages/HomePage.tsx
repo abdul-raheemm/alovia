@@ -177,21 +177,26 @@ function Headline({ data, pregnancy }: { data: JourneyHome; pregnancy: Pregnancy
     <div className="flex flex-col items-center gap-1 text-center">
       <h2 className="text-[clamp(1.375rem,1.1rem+1.2vw,1.75rem)]">{weeksLabel(pregnancy)}</h2>
       <p className="text-muted">{TRIMESTER[pregnancy.trimester - 1]}</p>
-      <p className="flex flex-wrap items-center justify-center gap-x-2">
+      <p className="flex flex-col items-center gap-x-2 sm:flex-row sm:flex-wrap sm:justify-center">
         {pregnancy.days_to_go !== null && (
           <>
             <span>
               {pregnancy.days_to_go} {pregnancy.days_to_go === 1 ? 'day' : 'days'} to go
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
           </>
         )}
-        {data.dates.due_date && <span>Due date: {formatDay(data.dates.due_date)}</span>}
-        {pregnancy.is_estimate && (
-          <span className="rounded-full bg-primary-soft px-2 py-0.5 text-sm font-semibold">
-            estimate
-          </span>
-        )}
+        {/* due date and its "estimate" label stay together on one line */}
+        <span className="flex flex-wrap items-center justify-center gap-x-2">
+          {data.dates.due_date && <span>Due date: {formatDay(data.dates.due_date)}</span>}
+          {pregnancy.is_estimate && (
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-sm font-semibold">
+              estimate
+            </span>
+          )}
+        </span>
       </p>
       {pregnancy.is_estimate && (
         <p className="text-sm text-muted">{messageText(data.messages, 'msg_estimate_label')}</p>

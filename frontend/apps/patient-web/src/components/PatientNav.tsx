@@ -38,7 +38,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
                 to={to}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-w-0 flex-col items-center text-sm leading-tight no-underline',
+                    'flex min-w-0 flex-col items-center text-sm leading-tight no-underline max-[359px]:text-xs',
                     isActive ? 'font-bold text-primary' : 'text-muted',
                   )
                 }
@@ -55,7 +55,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
                 viewTransition
                 className={({ isActive }) =>
                   cn(
-                    'my-1 flex min-h-11 min-w-0 max-w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-2 text-sm leading-tight no-underline',
+                    'my-1 flex min-h-11 min-w-0 max-w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-2 text-sm leading-tight no-underline max-[359px]:px-1 max-[359px]:text-xs',
                     isActive ? 'bg-primary-soft font-bold text-primary' : 'text-muted',
                   )
                 }

@@ -31,8 +31,8 @@ export function DoctorNotesPage() {
           {notes.data.map((note) => (
             <li key={note.id}>
               <Card className="flex flex-col gap-2">
-                <p className="flex items-center gap-2 text-sm text-muted">
-                  <Stethoscope aria-hidden="true" className="size-4 text-primary" />
+                <p className="flex items-start gap-2 text-sm text-muted">
+                  <Stethoscope aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
                   {note.doctor_name} — {formatDay(note.created_on)}
                 </p>
                 <p className="whitespace-pre-line">{note.body}</p>

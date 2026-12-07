@@ -95,7 +95,9 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Patient redesign step 6, animate (DEC-123): henna line draws in week by week on the first Home load; inner line and dots fade in after; off with reduced motion — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 7, polish: More page as full-width list rows with headings outside cards; native checkboxes, radios and date fields follow light/dark; themed text selection and caret — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 8, `/mobile-native`: tap-highlight off, press dimming on links, `touch-action: manipulation`, no label selection on controls, overscroll contained in sheets and Log, status bar colour follows the in-app theme — Raheem + Claude Code — 2026-12-07
-- [ ] Patient redesign next: `/break-ui`, `/review-animations`, `/learn-taste`; check the mobile-native items on a real phone
+- [x] Patient redesign step 9, `/break-ui`: worst realistic data at 320/375/1280 px; fixed the squashed doctor icon on long names (Doctor notes, My results), the dangling "·" in the Home summary on phones, and the cut "Calen…" nav label at 320 px; new 320 px worst-case E2E — Raheem + Claude Code — 2026-12-07
+- [ ] Patient redesign next: `/review-animations`, `/learn-taste`; check the mobile-native items on a real phone
+- [ ] Owner decisions from `/break-ui`: shorten the past appointments list (latest 5 + "Show all")? drop ", 0 days" in "1 week, 0 days pregnant" (Journey §4.3 wording)?
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment
