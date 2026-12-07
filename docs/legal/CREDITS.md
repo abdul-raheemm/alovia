@@ -13,6 +13,7 @@ Every third-party asset used in the apps must be listed here **before** it is us
 | Asset | Licence | Use |
 |---|---|---|
 | Lucide icons | ISC | UI icons |
+| "Citation" component by tool-ui (https://21st.dev/@tool-ui/components/citation) — layout idea only (publisher on top, title below, external-link icon), rewritten in `frontend/apps/patient-web/src/components/LinkCards.tsx`; no code file copied; added 2026-12-07 | TODO(OPEN): owner to confirm the tool-ui licence | Source cards |
 | Microsoft Fluent UI Emoji (https://github.com/microsoft/fluentui-emoji), colour SVGs: apple, brinjal (Eggplant), broccoli, capsicum (Bell pepper), coconut, corn (Ear of corn), grapes, lemon, mango, melon, orange (Tangerine), pineapple, tomato, watermelon — unchanged; downloaded 2026-11-17 and 2026-11-18, in `frontend/apps/patient-web/public/icons/fluent/` with the MIT `LICENSE` file | MIT (include licence notice) | Baby-size comparison objects |
 
 ## Datasets (model training and training ranges)

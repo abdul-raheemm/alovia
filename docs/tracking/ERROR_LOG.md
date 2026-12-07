@@ -929,3 +929,13 @@ Fix: the test taps the visible "Dark" label, as a user does.
 Verified by: the test passes alone; full phone-light run → 131 passed, 6 skipped. (One all-projects run had `quality.spec.ts` "patient screens … 44 px targets" fail once; it passed alone and in the phone-light run, so it was treated as load, not a defect.)
 Prevention: none beyond the fix.
 Category: test
+
+### ERR-089 — 2026-12-07 — New LinkCards unit test found two links
+Who: Claude Code
+Phase / task: patient tappable cards
+What happened: `LinkCards.test.tsx` "never links a non-http source" failed with "Found multiple elements with the role link".
+Cause: this Vitest setup has no automatic `cleanup`, so earlier renders in the same file stayed in the DOM.
+Fix: `afterEach(cleanup)` in the test file.
+Verified by: `npm test` → 97 passed.
+Prevention: a test file with more than one render adds `afterEach(cleanup)`.
+Category: test

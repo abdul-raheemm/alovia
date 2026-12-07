@@ -2,9 +2,10 @@ import { userMessage, type JourneyHome } from '@alovia/shared'
 import { Button, Card, ErrorState } from '@alovia/ui'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { CalendarClock, History, NotebookPen } from 'lucide-react'
 
 import { messageText } from '../../app/journey'
+import { PageCard, SourceCard } from '../LinkCards'
 import { api } from '../../app/services'
 import { HOME_KEY } from '../../app/useJourneyHome'
 import { NotificationBar } from './NotificationBar'
@@ -36,25 +37,17 @@ export function EndedHome({ data }: { data: JourneyHome }) {
         <h2 id="records-heading">My records</h2>
         {/* §11.3: appointments, doctor notes and symptom history stay available.
             TODO(Phases 4-5): results join this list. */}
-        <Card>
-          <ul className="flex flex-col gap-2">
-            <li>
-              <Link className="tap" to="/appointments">
-                Appointments
-              </Link>
-            </li>
-            <li>
-              <Link className="tap" to="/doctor-notes">
-                Doctor notes
-              </Link>
-            </li>
-            <li>
-              <Link className="tap" to="/log/history">
-                Symptom history
-              </Link>
-            </li>
-          </ul>
-        </Card>
+        <ul className="flex flex-col gap-2">
+          <li>
+            <PageCard to="/appointments" icon={CalendarClock} label="Appointments" />
+          </li>
+          <li>
+            <PageCard to="/doctor-notes" icon={NotebookPen} label="Doctor notes" />
+          </li>
+          <li>
+            <PageCard to="/log/history" icon={History} label="Symptom history" />
+          </li>
+        </ul>
       </section>
       {ended?.undo_until && <UndoCard />}
     </section>
@@ -119,12 +112,10 @@ export function Helplines({ helplines }: { helplines: NonNullable<JourneyHome['h
         ))}
       </ul>
       {source && (
-        <p className="text-sm text-muted">
-          Source:{' '}
-          <a href={source.source_url} target="_blank" rel="noreferrer">
-            {source.source_title}
-          </a>
-        </p>
+        <>
+          <p className="text-sm text-muted">Source</p>
+          <SourceCard href={source.source_url} title={source.source_title} />
+        </>
       )}
     </div>
   )

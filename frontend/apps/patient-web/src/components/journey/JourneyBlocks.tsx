@@ -1,7 +1,18 @@
 import type { JourneyContentItem, JourneyHome } from '@alovia/shared'
 import { Card, cn } from '@alovia/ui'
-import { BookOpen, CalendarClock, Check, Dna, PenLine, TriangleAlert } from 'lucide-react'
+import {
+  BookOpen,
+  CalendarClock,
+  CalendarDays,
+  Check,
+  Dna,
+  History,
+  PenLine,
+  TriangleAlert,
+} from 'lucide-react'
 import { Link } from 'react-router'
+
+import { PageCard, SourceCard } from '../LinkCards'
 
 import {
   appointmentWhen,
@@ -63,16 +74,16 @@ export function ContentCard({ item }: { item: JourneyContentItem }) {
       <h3>{item.title}</h3>
       <p className="mt-1 whitespace-pre-line">{item.body}</p>
       {/* D15 "Learn" label, kept with the source line rather than above the heading (DEC-121) */}
-      <p className="mt-2 text-sm text-muted">
-        <span className="mr-2 inline-flex items-center gap-1 font-semibold text-primary">
-          <BookOpen aria-hidden="true" className="size-4" />
-          Learn
-        </span>
-        Source:{' '}
-        <a href={item.source.url} target="_blank" rel="noreferrer">
-          {item.source.publisher} — {item.source.title}
-        </a>
+      <p className="mt-3 mb-2 flex items-center gap-1 text-sm font-semibold text-primary">
+        <BookOpen aria-hidden="true" className="size-4" />
+        Learn
+        <span className="font-normal text-muted">· Source</span>
       </p>
+      <SourceCard
+        href={item.source.url}
+        publisher={item.source.publisher}
+        title={item.source.title}
+      />
     </article>
   )
 }
@@ -101,11 +112,7 @@ export function StageSection({
       ) : (
         items.map((item) => <ContentCard key={item.id} item={item} />)
       )}
-      <p className="text-sm">
-        <Link className="tap" to={`/months/${month}`}>
-          Read more about month {month}
-        </Link>
-      </p>
+      <PageCard to={`/months/${month}`} icon={BookOpen} label={`Read more about month ${month}`} />
     </section>
   )
 }
@@ -255,12 +262,8 @@ export function WeeklySummary({
             )}
           </>
         )}
-        <p className="text-sm">
-          <Link className="tap" to="/log/history">
-            Your symptom history
-          </Link>
-        </p>
       </Card>
+      <PageCard to="/log/history" icon={History} label="Your symptom history" />
       {summary.common_at_stage.map((item) => (
         <ContentCard key={item.id} item={item} />
       ))}
@@ -316,11 +319,7 @@ export function WeekStrip() {
           )
         })}
       </ol>
-      <p className="text-sm">
-        <Link className="tap" to="/calendar">
-          Open the calendar
-        </Link>
-      </p>
+      <PageCard to="/calendar" icon={CalendarDays} label="Open the calendar" />
     </section>
   )
 }

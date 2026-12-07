@@ -101,6 +101,9 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [ ] Patient redesign: check the mobile-native items on a real phone
 - [ ] Owner decisions from `/review-animations`: keep the Home card rise now that the henna line has its moment? one haptic pulse per week instead of per day (§7.2)?
 - [ ] Owner decisions from `/break-ui`: shorten the past appointments list (latest 5 + "Show all")? drop ", 0 days" in "1 week, 0 days pregnant" (Journey §4.3 wording)?
+- [x] Tappable cards: page cards replace the lone links (Open the calendar, Read more about month N, Your symptom history, ended-Home records); source links become citation cards (layout from tool-ui "Citation", 21st.dev) — Raheem + Claude Code — 2026-12-07
+- [ ] Source cards for the Calendar suggested-appointment source and symptom advice sources (owner to decide)
+- [ ] Confirm the tool-ui licence for the Citation layout (`CREDITS.md`)
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment
