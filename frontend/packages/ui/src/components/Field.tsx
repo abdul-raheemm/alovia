@@ -86,7 +86,8 @@ export function CheckboxField({ label, error, id, ...props }: CheckboxProps) {
           className="mt-3 size-5 shrink-0 accent-[var(--color-primary)]"
           {...props}
         />
-        <label htmlFor={inputId} className="min-h-11 py-2.5">
+        {/* flex-1: the whole row, not only the words, toggles the box (bigger touch target) */}
+        <label htmlFor={inputId} className="min-h-11 flex-1 py-2.5">
           {label}
         </label>
       </div>

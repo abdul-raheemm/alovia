@@ -82,9 +82,10 @@ export function UrgentPage() {
       )}
       <fieldset className="flex flex-col gap-1">
         <legend className="mb-2 font-semibold">Warning signs</legend>
-        <Card className="flex flex-col gap-1">
+        {/* one sign per row, rows split by hairlines so each is an easy one-thumb target */}
+        <Card className="flex flex-col divide-y divide-border py-1">
           {signs.map((s) => (
-            <div key={s.id}>
+            <div key={s.id} className="py-1">
               <CheckboxField
                 label={s.label}
                 checked={!!checked[s.id]}
@@ -109,9 +110,18 @@ export function UrgentPage() {
       {Object.keys(fields).length > 0 && (
         <FieldError id="urgent-fields" message="Please check your choices and try again." />
       )}
-      <Button type="submit" variant="danger" className="self-start" loading={submit.isPending}>
-        Submit
-      </Button>
+      {/* phones: full width and pinned just above the bottom bar, in thumb reach however long the
+          list is; laptops: in the flow as before */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 bg-bg/95 px-4 py-3 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
+        <Button
+          type="submit"
+          variant="danger"
+          className="min-h-14 w-full text-lg lg:w-auto"
+          loading={submit.isPending}
+        >
+          Submit
+        </Button>
+      </div>
     </form>
   )
 }

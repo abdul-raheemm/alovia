@@ -16,8 +16,38 @@ import { Helplines } from '../journey/EndedHome'
 
 /** An official phone number with its source (§11.3), tap to call. Bundled, so it shows even
  * when the backend is down. */
-export function SymptomHelpline({ which }: { which: HelplineKey }) {
+export function SymptomHelpline({
+  which,
+  prominent = false,
+}: {
+  which: HelplineKey
+  /** L1 advice: each number is a large, full-width tap-to-call button (one thumb, no aiming). */
+  prominent?: boolean
+}) {
   const h = SYMPTOM_BUNDLE.helplines[which]
+  if (prominent) {
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="font-semibold">{h.label}</p>
+        {h.numbers.map((n) => (
+          <a
+            key={n}
+            href={`tel:${n}`}
+            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-urgent px-4 text-xl font-bold text-white no-underline dark:text-bg"
+          >
+            <Phone aria-hidden="true" className="size-6 shrink-0" />
+            {n}
+          </a>
+        ))}
+        <p className="text-sm">
+          Source:{' '}
+          <a href={h.sourceUrl} target="_blank" rel="noreferrer">
+            {h.sourceTitle}
+          </a>
+        </p>
+      </div>
+    )
+  }
   return (
     <div className="flex flex-col gap-1">
       <p className="flex flex-wrap items-center gap-2 font-semibold">
@@ -87,7 +117,7 @@ export function AdviceScreen({
           {LEVEL_HEADING[level]}
         </h1>
         <p className={cn(level === 'L1' && 'text-lg')}>{adviceText(main)}</p>
-        {level === 'L1' && <SymptomHelpline which="emergency" />}
+        {level === 'L1' && <SymptomHelpline which="emergency" prominent />}
         {offline && (
           <p className="text-sm">
             We could not reach Alovia right now. Your answer will be sent when the connection is
@@ -101,7 +131,7 @@ export function AdviceScreen({
           {key === 'msg_mood_support' && <SymptomHelpline which="mental_health" />}
         </Card>
       ))}
-      <Button className="self-start" onClick={onDone}>
+      <Button className="min-h-12 w-full lg:w-auto lg:self-start" onClick={onDone}>
         {level === 'L1' ? 'I understand' : 'Done'}
       </Button>
     </section>

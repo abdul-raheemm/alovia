@@ -90,7 +90,8 @@ Build order for the rest of Phase 2 (owner, 2026-11-17): home screen + month car
 - [x] Patient redesign step 1, "Mehendi" ring (DEC-120): fine line deepening arc-1 → arc-3, inner line, dotted guide, trimester dots; original palette kept; 4 Home snapshot baselines updated — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 2, distill (DEC-121): one "Up next" card replaces quick log, next appointment and genetic status cards; size note and source on one line; "Learn" label moved to the source line — Raheem + Claude Code — 2026-12-07
 - [x] Patient redesign step 3, layout: Home sections 40 px apart (parts 12 px), "Up next" heading outside its card like other sections, "Change pregnancy dates" centred under the ring — Raheem + Claude Code — 2026-12-07
-- [ ] Patient redesign next steps, in order: `harden` (urgent flow), `clarify` (Calendar), `animate`, `polish`
+- [x] Patient redesign step 4, harden (DEC-122): urgent Submit full width and pinned above the bottom bar, row-sized warning-sign targets, L1 emergency numbers as large tap-to-call buttons — Raheem + Claude Code — 2026-12-07
+- [ ] Patient redesign next steps, in order: `clarify` (Calendar), `animate`, `polish`
 - Owner items: fill `docs/illustration_review.md`; illustration licence before public release.
 
 ## Phase 6 — AI drafts · Phase 7 — RAG · Phase 8 — Security · Phase 9 — Deployment
